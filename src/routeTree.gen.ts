@@ -19,6 +19,7 @@ import { Route as QuienesSomosRouteImport } from './routes/quienes-somos'
 import { Route as ServiciosRouteImport } from './routes/servicios'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TrabajaConNosotrosRouteImport } from './routes/trabaja-con-nosotros'
+import { Route as BlogsBlogIdRouteImport } from './routes/blogs.$blogId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +71,11 @@ const TrabajaConNosotrosRoute = TrabajaConNosotrosRouteImport.update({
   path: '/trabaja-con-nosotros',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogsBlogIdRoute = BlogsBlogIdRouteImport.update({
+  id: '/blogs/$blogId',
+  path: '/blogs/$blogId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/servicios': typeof ServiciosRoute
   '/settings': typeof SettingsRoute
   '/trabaja-con-nosotros': typeof TrabajaConNosotrosRoute
+  '/blogs/$blogId': typeof BlogsBlogIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/servicios': typeof ServiciosRoute
   '/settings': typeof SettingsRoute
   '/trabaja-con-nosotros': typeof TrabajaConNosotrosRoute
+  '/blogs/$blogId': typeof BlogsBlogIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   '/servicios': typeof ServiciosRoute
   '/settings': typeof SettingsRoute
   '/trabaja-con-nosotros': typeof TrabajaConNosotrosRoute
+  '/blogs/$blogId': typeof BlogsBlogIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,6 +130,7 @@ export interface FileRouteTypes {
     | '/servicios'
     | '/settings'
     | '/trabaja-con-nosotros'
+    | '/blogs/$blogId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -133,6 +143,7 @@ export interface FileRouteTypes {
     | '/servicios'
     | '/settings'
     | '/trabaja-con-nosotros'
+    | '/blogs/$blogId'
   id:
     | '__root__'
     | '/'
@@ -145,6 +156,7 @@ export interface FileRouteTypes {
     | '/servicios'
     | '/settings'
     | '/trabaja-con-nosotros'
+    | '/blogs/$blogId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -158,6 +170,7 @@ export interface RootRouteChildren {
   ServiciosRoute: typeof ServiciosRoute
   SettingsRoute: typeof SettingsRoute
   TrabajaConNosotrosRoute: typeof TrabajaConNosotrosRoute
+  BlogsBlogIdRoute: typeof BlogsBlogIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -232,6 +245,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrabajaConNosotrosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blogs/$blogId': {
+      id: '/blogs/$blogId'
+      path: '/blogs/$blogId'
+      fullPath: '/blogs/$blogId'
+      preLoaderRoute: typeof BlogsBlogIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -246,6 +266,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServiciosRoute: ServiciosRoute,
   SettingsRoute: SettingsRoute,
   TrabajaConNosotrosRoute: TrabajaConNosotrosRoute,
+  BlogsBlogIdRoute: BlogsBlogIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

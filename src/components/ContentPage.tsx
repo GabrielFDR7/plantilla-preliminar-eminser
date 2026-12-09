@@ -16,10 +16,10 @@ export function ContentPage({ title, sections }: { title: string; sections: Cont
     <div className="min-h-screen bg-background text-foreground">
       <SiteNavigation />
       <main>
-        <header className="bg-[#0a2428] text-white py-16 sm:py-24">
+        <header className="bg-[#253572] text-white py-16 sm:py-24">
           <div className="max-w-6xl mx-auto px-5">
             <Link to="/" className="text-sm text-white/70 hover:text-white">Inicio</Link>
-            <p className="mt-8 text-xs font-semibold uppercase tracking-widest text-primary">Eminser</p>
+            <p className="mt-8 text-xs font-semibold uppercase tracking-widest text-brand-highlight">Eminser</p>
             <h1 className="mt-4 text-4xl sm:text-5xl font-bold tracking-tight">{title}</h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
           </div>

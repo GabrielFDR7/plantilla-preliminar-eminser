@@ -7,7 +7,7 @@ import {
   HeartHandshake, Users, Target, ShieldCheck, ArrowRight,
 } from "lucide-react";
 import { ServicesBuilding } from "@/components/ServicesBuilding";
-import heroBg from "@/assets/hero-cleaning.jpg";
+import heroBg from "@/assets/hero-cleaning-navy.png";
 import socialImg from "@/assets/social-impact.jpg";
 
 export const Route = createFileRoute("/")({
@@ -42,7 +42,7 @@ function LandingPage() {
 /* ─── Hero ─── */
 function Hero() {
   return (
-    <section className="relative flex min-h-dvh flex-col" style={{ background: "#0a2428" }}>
+    <section className="relative flex min-h-dvh flex-col" style={{ background: "#253572" }}>
       <img
         src={heroBg}
         alt="Profesional de aseo limpiando un espacio corporativo moderno y luminoso"
@@ -51,8 +51,8 @@ function Hero() {
         className="absolute inset-0 w-full h-full object-cover object-right pointer-events-none select-none"
         aria-hidden="true"
       />
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to right, rgba(10,36,40,0.92), rgba(10,36,40,0.55), rgba(10,36,40,0.15))" }} />
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, rgba(10,36,40,0.3), transparent, rgba(10,36,40,0.4))" }} />
+      <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to right, rgba(75,94,153,0.72), rgba(75,94,153,0.38) 55%, rgba(75,94,153,0.05))" }} />
+      <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, rgba(222,231,252,0.35), transparent 25%, rgba(37,53,114,0.15))" }} />
 
       <SiteNavigation overlay />
 
@@ -75,7 +75,7 @@ function Hero() {
             <div className="mt-10 flex flex-col sm:flex-row items-start gap-3">
               <a
                 href="#contacto"
-                className="inline-flex items-center gap-2 rounded-xl bg-primary text-primary-foreground px-7 py-3.5 text-sm font-bold hover:bg-primary/90 transition-all duration-200 active:scale-[0.97] shadow-lg shadow-primary/25"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/35 bg-brand text-white px-7 py-3.5 text-sm font-bold hover:bg-brand/90 transition-all duration-200 active:scale-[0.97] shadow-lg shadow-black/15"
               >
                 Solicita una cotización
                 <ArrowRight className="w-4 h-4" />
@@ -128,10 +128,10 @@ function Statistics() {
   ];
 
   return (
-    <section id="estadisticas" aria-labelledby="estadisticas-titulo" className="bg-[#0a2428] py-20 sm:py-28 text-white">
+    <section id="estadisticas" aria-labelledby="estadisticas-titulo" className="bg-[#405386] py-20 sm:py-28 text-white">
       <div className="max-w-6xl mx-auto px-5">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">Eminser en cifras</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-brand-highlight mb-3">Eminser en cifras</p>
           <h2 id="estadisticas-titulo" className="text-3xl sm:text-4xl font-bold tracking-tight" style={{ lineHeight: "1.15" }}>
             Un equipo que crece. Un alcance que conecta.
           </h2>
@@ -140,7 +140,7 @@ function Statistics() {
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col items-center px-5 text-center">
               <dt className="order-2 mt-4 text-lg font-semibold">{stat.label}</dt>
-              <dd className="order-1 text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight tabular-nums text-primary">{stat.value}</dd>
+              <dd className="order-1 text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight tabular-nums text-brand-highlight">{stat.value}</dd>
               <dd className="order-3 mt-2 max-w-56 text-sm leading-relaxed text-white/70">{stat.description}</dd>
             </div>
           ))}
@@ -218,7 +218,7 @@ function ValueProposition() {
 /* ─── CTA final ─── */
 function FinalCTA() {
   return (
-    <section id="trabaja-con-nosotros" className="relative overflow-hidden py-28" style={{ background: "#0a2428" }}>
+    <section id="trabaja-con-nosotros" className="relative overflow-hidden py-28" style={{ background: "#405386" }}>
       <img
         src={heroBg}
         alt=""
@@ -228,11 +228,11 @@ function FinalCTA() {
         className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none select-none"
         aria-hidden="true"
       />
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to top, #0a2428, transparent, #0a2428)" }} />
+      <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to top, #405386, transparent, #405386)" }} />
 
       <div className="relative z-10 max-w-2xl mx-auto px-5 text-center">
         <ScrollReveal>
-          <Users className="w-10 h-10 text-primary mx-auto mb-6" />
+          <Users className="w-10 h-10 text-brand-highlight mx-auto mb-6" />
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white" style={{ lineHeight: "1.15" }}>
             Tu talento tiene un lugar en Eminser
           </h2>
@@ -241,7 +241,7 @@ function FinalCTA() {
           </p>
           <Link
             to="/trabaja-con-nosotros"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-primary text-primary-foreground px-8 py-4 text-sm font-semibold hover:bg-primary/90 transition-all duration-200 active:scale-[0.97] shadow-lg shadow-primary/25"
+            className="mt-8 inline-flex items-center gap-2 rounded-xl border border-white/35 bg-brand text-white px-8 py-4 text-sm font-semibold hover:bg-brand/90 transition-all duration-200 active:scale-[0.97] shadow-lg shadow-black/15"
           >
             Trabaja con nosotros
             <ArrowRight className="w-4 h-4" />

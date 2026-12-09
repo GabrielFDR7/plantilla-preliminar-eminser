@@ -1,21 +1,141 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ContentPage, PendingAction, lorem } from "@/components/ContentPage";
+import { useEffect, useState } from "react";
+import { CheckCircle2 } from "lucide-react";
+import { SiteNavigation } from "@/components/SiteNavigation";
+import { SiteFooter } from "@/components/SiteFooter";
+import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
+import cleaning from "@/assets/hero-cleaning-navy.png";
+import team from "@/assets/social-impact.jpg";
+import worker from "@/assets/careers-worker-navy.png";
 
 export const Route = createFileRoute("/trabaja-con-nosotros")({
   component: CareersPage,
-  head: () => ({ meta: [{ title: "Trabaja con nosotros | Eminser" }] }),
+  head: () => ({ meta: [{ title: "Trabaja con nosotros | Eminser" }, { name: "description", content: "Conoce los perfiles de Eminser y postula tu hoja de vida. Tu talento tiene un lugar en nuestro equipo." }] }),
 });
 
+const applicationUrl = "https://forms.gle/4aBqtUYLyJYkf4V98";
+const slides = [
+  { image: cleaning, alt: "Profesional de aseo con uniforme azul en un espacio corporativo", title: "¡Haz brillar tu talento!", description: "En Eminser, lo que sabes hacer puede convertirse en una nueva oportunidad." },
+  { image: team, alt: "Equipo de servicios integrales compartiendo en su lugar de trabajo", title: "Tu talento suma. Tu equipo te impulsa.", description: "Crece junto a personas que ponen dedicación y propósito en cada servicio." },
+  { image: "/images/services/gardening.jpg", alt: "Plantas y elementos para el cuidado de jardines", title: "Cultiva nuevas oportunidades.", description: "Pon tus habilidades al servicio de espacios que generan bienestar." },
+  { image: "/images/services/construction.jpg", alt: "Personal trabajando en un proyecto de infraestructura", title: "Construye tu próximo paso.", description: "Tu experiencia y tus ganas de aprender pueden abrir nuevos caminos." },
+  { image: "/images/services/planning.jpg", alt: "Espacios de trabajo de una organización", title: "Aquí puedes aportar lo mejor de ti.", description: "Descubre los perfiles de nuestro equipo y da el primer paso para conocernos." },
+];
+const roles = [
+  { title: "Operario(a) de aseo y cafetería", description: "Apoya la limpieza de instalaciones y la atención de cafetería, cuidando cada detalle del servicio.", image: cleaning, alt: "Profesional de aseo en instalaciones corporativas" },
+  { title: "Coordinador(a) de TSA", description: "Acompaña la coordinación de actividades de trabajo seguro en alturas y la organización del equipo.", image: "/images/services/construction.jpg", alt: "Personal de infraestructura trabajando en equipo" },
+  { title: "Supervisor(a) del servicio", description: "Orienta al equipo operativo y hace seguimiento a las actividades y necesidades del servicio.", image: team, alt: "Equipo de servicios integrales" },
+  { title: "Jardinero(a) con o sin TSA", description: "Contribuye al mantenimiento de jardines y zonas verdes para conservar espacios llenos de vida.", image: "/images/services/gardening.jpg", alt: "Plantas y herramientas de jardinería" },
+  { title: "Operario(a) auxiliar sin TSA", description: "Brinda apoyo en las actividades operativas y de cuidado de instalaciones según el servicio asignado.", image: team, alt: "Personas del equipo de servicios" },
+  { title: "Operario(a) auxiliar con TSA", description: "Apoya labores operativas que incluyen actividades en alturas, según los requisitos de cada proceso.", image: "/images/services/building.jpg", alt: "Fachada de instalaciones corporativas" },
+  { title: "Operario(a) de mantenimiento sin TSA", description: "Aporta sus habilidades al cuidado y mantenimiento de la infraestructura de los espacios.", image: "/images/services/construction.jpg", alt: "Trabajo de mantenimiento de infraestructura" },
+  { title: "Operario(a) de mantenimiento con TSA", description: "Participa en labores de mantenimiento que requieren trabajo en alturas según el alcance del cargo.", image: "/images/services/building.jpg", alt: "Infraestructura de un edificio" },
+  { title: "Perfiles administrativos", description: "Apoya los procesos de organización, gestión y atención que conectan a las personas con la operación.", image: "/images/services/planning.jpg", alt: "Oficinas y espacios de trabajo administrativo" },
+];
+
+function CareersHero() {
+  const [api, setApi] = useState<CarouselApi>();
+  const [selected, setSelected] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(preference.matches);
+    update(); preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
+  useEffect(() => {
+    if (!api || hovered || focused || reducedMotion) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) api.scrollNext();
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [api, hovered, focused, reducedMotion, selected]);
+  useEffect(() => {
+    if (!api) return;
+    const update = () => setSelected(api.selectedScrollSnap());
+    update(); api.on("select", update); api.on("reInit", update);
+    return () => { api.off("select", update); api.off("reInit", update); };
+  }, [api]);
+  return (
+    <section aria-label="Trabaja con nosotros" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
+      <Carousel setApi={setApi} opts={{ loop: true }} aria-label="Cinco imágenes para descubrir nuestro equipo">
+        <CarouselContent className="ml-0">
+          {slides.map((slide, index) => <CarouselItem key={slide.title} className="pl-0" aria-label={`Imagen ${index + 1} de 5`}><img src={slide.image} alt={slide.alt} width={1920} height={1088} loading={index === 0 ? "eager" : "lazy"} className="h-[max(700px,85svh)] sm:h-[max(760px,85svh)] lg:h-[max(780px,90svh)] w-full object-cover object-center" /></CarouselItem>)}
+        </CarouselContent>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-brand/30 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 max-w-7xl mx-auto px-5 sm:px-8 flex items-end pb-28 sm:items-center sm:pb-12">
+          <div className="max-w-xl rounded-[2rem] rounded-bl-lg bg-white/95 p-7 sm:p-10 shadow-lg text-[#1c2546]">
+            <p className="text-sm font-semibold uppercase tracking-widest text-brand mb-4">Trabaja con nosotros</p>
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">{slides[selected].title}</h1>
+            <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#58627a]">{slides[selected].description}</p>
+          </div>
+        </div>
+        <div className="absolute inset-x-0 bottom-6 px-5 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-1 rounded-full bg-white/95 px-3">
+            {slides.map((slide, index) => <button key={slide.title} type="button" onClick={() => api?.scrollTo(index)} aria-label={`Ver foto ${index + 1}`} aria-pressed={selected === index} className="flex size-9 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-brand"><span className={`h-2 rounded-full ${selected === index ? "w-5 bg-brand" : "w-2 bg-brand/25"}`} /></button>)}
+          </div>
+        </div>
+      </Carousel>
+    </section>
+  );
+}
+
 function CareersPage() {
-  return <ContentPage title="Trabaja con nosotros" sections={[
-    { id: "vacantes", title: "Vacantes actuales", content: <div className="mt-8 space-y-4">
-      <p className="text-xs uppercase tracking-widest text-muted-foreground">Vacantes de ejemplo</p>
-      {[1, 2, 3].map((item) => <details key={item} className="rounded-xl border border-border bg-card p-5"><summary className="cursor-pointer font-semibold">Lorem ipsum · Vacante {item}</summary><p className="mt-4 text-muted-foreground leading-relaxed">{lorem}</p><a href="#formulario-oasis" className="inline-block mt-4 text-sm font-semibold text-primary underline underline-offset-4">Ver formulario de postulación</a></details>)}
-      <div id="formulario-oasis" className="scroll-mt-8 pt-6"><h3 className="text-xl font-semibold">Formulario Oasis</h3><p className="mt-3 text-muted-foreground leading-relaxed">{lorem}</p><PendingAction>Postularme en Oasis</PendingAction></div>
-    </div> },
-    { id: "preguntas-frecuentes", title: "Preguntas frecuentes", content: <div className="mt-8 space-y-4">
-      {[1, 2, 3].map((item) => <details key={item} className="rounded-xl border border-border p-5"><summary className="cursor-pointer font-medium">Lorem ipsum dolor sit amet? · {item}</summary><p className="mt-4 text-muted-foreground leading-relaxed">{lorem}</p></details>)}
-      <div className="pt-6"><h3 className="text-xl font-semibold">Asistente de WhatsApp</h3><p className="mt-3 text-muted-foreground">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p><PendingAction>Consultar por WhatsApp</PendingAction></div>
-    </div> },
-  ]} />;
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <SiteNavigation />
+      <main>
+        <CareersHero />
+        <section aria-labelledby="perfil-title" className="pt-16 pb-8 sm:pt-20 sm:pb-10">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8">
+            <div className="grid lg:grid-cols-2 overflow-hidden rounded-3xl bg-card border border-border/60">
+              <div className="p-8 sm:p-12 lg:p-14 self-center">
+                <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-4">El perfil Eminser</p>
+                <h2 id="perfil-title" className="text-3xl sm:text-4xl font-bold tracking-tight">Personas que hacen la diferencia</h2>
+                <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Buscamos personas comprometidas, con vocación de servicio y disposición para aprender. Si disfrutas trabajar en equipo y cuidar los detalles, queremos conocer tu talento.</p>
+                <ul className="mt-7 space-y-4 text-muted-foreground">{["Responsabilidad y respeto por los demás.", "Actitud de servicio y trabajo en equipo.", "Ganas de aprender y aportar cada día."].map((trait) => <li key={trait} className="flex gap-3"><CheckCircle2 className="size-5 mt-0.5 shrink-0 text-primary" aria-hidden="true" />{trait}</li>)}</ul>
+              </div>
+              <img src={worker} alt="Imagen ilustrativa de un trabajador con uniforme azul y el pulgar arriba" width={1672} height={941} loading="lazy" className="h-full min-h-80 max-h-[620px] w-full object-cover object-right" />
+            </div>
+          </div>
+        </section>
+
+        <section id="vacantes" aria-labelledby="postulate-title" className="pt-10 pb-20 sm:pt-12 sm:pb-28 bg-muted/40">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8">
+            <div className="max-w-3xl mx-auto text-center mb-12">
+              <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">Encuentra tu próximo paso</p>
+              <h2 id="postulate-title" className="text-4xl sm:text-5xl font-bold tracking-tight">Postúlate</h2>
+              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">Conoce nuestros perfiles y comparte tu hoja de vida a través del formulario oficial. Si tu perfil se ajusta a una vacante, el equipo se pondrá en contacto contigo.</p>
+              <p className="mt-4 text-sm text-muted-foreground">Los perfiles son de referencia; la disponibilidad y los requisitos se confirman durante el proceso. TSA: trabajo seguro en alturas.</p>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              {roles.map((role) => <article key={role.title} className="overflow-hidden rounded-2xl bg-card border border-border/60 flex flex-col">
+                <img src={role.image} alt={role.alt} width={1000} height={640} loading="lazy" className="w-full h-56 object-cover" />
+                <div className="flex flex-col items-start flex-1 p-7 sm:p-8"><h3 className="text-xl font-semibold tracking-tight">{role.title}</h3><p className="mt-4 mb-7 text-base leading-relaxed text-muted-foreground">{role.description}</p><a href={applicationUrl} target="_blank" rel="noopener noreferrer" aria-label={`Postúlate como ${role.title} en el formulario oficial (abre en otra pestaña)`} className="mt-auto rounded-xl bg-primary px-5 py-3 text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors">Postúlate acá</a></div>
+              </article>)}
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="historias-title" className="py-20 sm:py-28">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-12"><p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">Las personas, primero</p><h2 id="historias-title" className="text-3xl sm:text-4xl font-bold tracking-tight">Historias que inspiran</h2><p className="mt-4 text-muted-foreground">Relatos ilustrativos para esta propuesta. Incorporaremos las historias reales del equipo en la versión final.</p></div>
+            <div className="space-y-8">
+              <article className="grid md:grid-cols-2 overflow-hidden rounded-3xl bg-card border border-border/60">
+                <img src={team} alt="Equipo de trabajo en una imagen de referencia" width={1280} height={960} loading="lazy" className="w-full h-full min-h-80 object-cover" />
+                <div className="p-8 sm:p-12 self-center"><p className="text-sm text-primary font-semibold">Historia de ejemplo</p><h3 className="mt-4 text-2xl sm:text-3xl font-semibold tracking-tight">Un nuevo comienzo, un equipo a tu lado</h3><p className="mt-6 text-muted-foreground leading-relaxed">Dar el primer paso en un nuevo trabajo puede despertar muchas preguntas. En esta historia imaginamos a una persona que encuentra en sus compañeros apoyo para aprender, confianza para preguntar y un lugar donde aportar sus habilidades.</p><p className="mt-4 text-muted-foreground leading-relaxed">Con cada jornada, las pequeñas experiencias se convierten en aprendizajes y en motivos para seguir creciendo.</p></div>
+              </article>
+              <article className="grid md:grid-cols-2 overflow-hidden rounded-3xl bg-[#405386] text-white">
+                <div className="p-8 sm:p-12 self-center order-2 md:order-1"><p className="text-sm text-white/80 font-semibold">Historia de ejemplo</p><h3 className="mt-4 text-2xl sm:text-3xl font-semibold tracking-tight">Aprender para abrir nuevos caminos</h3><p className="mt-6 text-white/85 leading-relaxed">Este relato ilustrativo acompaña a alguien que descubre nuevas fortalezas al asumir los retos del día a día. La dedicación, la curiosidad y el trabajo en equipo le ayudan a mirar su futuro con nuevas posibilidades.</p><p className="mt-4 text-white/85 leading-relaxed">Una historia sobre el valor de aprender de otros y compartir lo que sabemos para avanzar juntos.</p></div>
+                <img src={cleaning} alt="Profesional de servicios en una imagen de referencia" width={1920} height={1088} loading="lazy" className="w-full h-full min-h-80 object-cover object-right order-1 md:order-2" />
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </div>
+  );
 }
