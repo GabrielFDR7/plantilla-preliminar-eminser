@@ -3,6 +3,7 @@ import {
   ArrowRight, BugOff, Coffee, MousePointerClick, ShieldCheck, Sparkles, Sprout, Wrench,
   type LucideIcon,
 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
 type ServiceId = "aseo" | "cafeteria" | "mantenimiento" | "jardineria" | "fumigacion";
@@ -216,13 +217,13 @@ export function ServicesBuilding() {
             })}
           </div>
 
-          <a
-            href="#contacto"
+          <Link
+            to="/contacto"
             className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary/80 transition-colors"
           >
             Solicita una cotización
             <ArrowRight className="w-4 h-4" />
-          </a>
+          </Link>
         </div>
       </div>
     </div>

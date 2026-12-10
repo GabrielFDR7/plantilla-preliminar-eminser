@@ -73,13 +73,13 @@ function Hero() {
 
           <ScrollReveal delay={240}>
             <div className="mt-10 flex flex-col sm:flex-row items-start gap-3">
-              <a
-                href="#contacto"
+              <Link
+                to="/contacto"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/35 bg-brand text-white px-7 py-3.5 text-sm font-bold hover:bg-brand/90 transition-all duration-200 active:scale-[0.97] shadow-lg shadow-black/15"
               >
                 Solicita una cotización
                 <ArrowRight className="w-4 h-4" />
-              </a>
+              </Link>
               <a
                 href="#nosotros"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 text-white px-7 py-3.5 text-sm font-medium hover:bg-white/20 backdrop-blur-sm transition-all duration-200 active:scale-[0.97]"

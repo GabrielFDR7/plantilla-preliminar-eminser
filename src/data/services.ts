@@ -28,7 +28,3 @@ export const serviceCategories: ServiceCategory[] = [
     { id: "desinfeccion", title: "Desinfección y desodorización de espacios", image: image("supplies"), alt: "Insumos de referencia para el cuidado de espacios", description: "Intervenciones para atender necesidades de higiene y control de olores en tus ambientes.", details: "Planeamos actividades de desinfección y desodorización según el uso del espacio, las superficies y las condiciones identificadas durante la evaluación.", scope: ["Evaluación de áreas y necesidades de atención.", "Selección del procedimiento según el espacio.", "Coordinación de horarios y recomendaciones de uso."] },
   ] },
 ];
-
-export function quotationUrl(service: Service) {
-  return `https://wa.me/573168322534?text=${encodeURIComponent(`Hola, me gustaría solicitar una cotización para el servicio de ${service.title}.`)}`;
-}

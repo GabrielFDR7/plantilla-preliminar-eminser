@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as BlogRouteImport } from './routes/blog'
+import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as EmpleadosRouteImport } from './routes/empleados'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as LoginRouteImport } from './routes/login'
@@ -34,6 +35,11 @@ const AppRoute = AppRouteImport.update({
 const BlogRoute = BlogRouteImport.update({
   id: '/blog',
   path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EmpleadosRoute = EmpleadosRouteImport.update({
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRoute
   '/blog': typeof BlogRoute
+  '/contacto': typeof ContactoRoute
   '/empleados': typeof EmpleadosRoute
   '/insights': typeof InsightsRoute
   '/login': typeof LoginRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/app': typeof AppRoute
   '/blog': typeof BlogRoute
+  '/contacto': typeof ContactoRoute
   '/empleados': typeof EmpleadosRoute
   '/insights': typeof InsightsRoute
   '/login': typeof LoginRoute
@@ -108,6 +116,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/app': typeof AppRoute
   '/blog': typeof BlogRoute
+  '/contacto': typeof ContactoRoute
   '/empleados': typeof EmpleadosRoute
   '/insights': typeof InsightsRoute
   '/login': typeof LoginRoute
@@ -123,6 +132,7 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/blog'
+    | '/contacto'
     | '/empleados'
     | '/insights'
     | '/login'
@@ -136,6 +146,7 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/blog'
+    | '/contacto'
     | '/empleados'
     | '/insights'
     | '/login'
@@ -149,6 +160,7 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/blog'
+    | '/contacto'
     | '/empleados'
     | '/insights'
     | '/login'
@@ -163,6 +175,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRoute
   BlogRoute: typeof BlogRoute
+  ContactoRoute: typeof ContactoRoute
   EmpleadosRoute: typeof EmpleadosRoute
   InsightsRoute: typeof InsightsRoute
   LoginRoute: typeof LoginRoute
@@ -194,6 +207,13 @@ declare module '@tanstack/react-router' {
       path: '/blog'
       fullPath: '/blog'
       preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/empleados': {
@@ -259,6 +279,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRoute,
   BlogRoute: BlogRoute,
+  ContactoRoute: ContactoRoute,
   EmpleadosRoute: EmpleadosRoute,
   InsightsRoute: InsightsRoute,
   LoginRoute: LoginRoute,

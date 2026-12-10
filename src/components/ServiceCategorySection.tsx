@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { quotationUrl, type Service, type ServiceCategory } from "@/data/services";
+import type { Service, ServiceCategory } from "@/data/services";
 
 function QuoteLink({ service }: { service: Service }) {
-  return <a href={quotationUrl(service)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-lg bg-foreground text-background px-4 py-3 text-sm font-semibold hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" aria-label={`Solicita una cotización de ${service.title} por WhatsApp (abre en otra pestaña)`}>Solicita una cotización</a>;
+  return <Link to="/contacto" className="inline-flex items-center justify-center rounded-lg bg-foreground text-background px-4 py-3 text-sm font-semibold hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" aria-label={`Solicita una cotización de ${service.title}`}>Solicita una cotización</Link>;
 }
 
 function ServiceCard({ service }: { service: Service }) {
