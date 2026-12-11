@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/SectionHeading";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Search, ChevronDown } from "lucide-react";
@@ -48,14 +49,14 @@ function BlogPage() {
 
         <section aria-labelledby="posts-title" className="py-12 sm:py-16">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
-            <div className="mb-8 flex flex-wrap items-center justify-between gap-3"><h2 id="posts-title" className="text-2xl sm:text-3xl font-semibold tracking-tight">Explora nuestras publicaciones</h2><p aria-live="polite" aria-atomic="true" className="text-sm text-muted-foreground">{posts.length} {posts.length === 1 ? "publicación" : "publicaciones"}</p></div>
+            <SectionHeading id="posts-title" title="Nuestras publicaciones" subtitle="Encuentra contenido sobre personas, servicios y espacios." className="mb-8" />
+            <p aria-live="polite" aria-atomic="true" className="mb-6 text-sm text-muted-foreground">{posts.length} {posts.length === 1 ? "publicación" : "publicaciones"}</p>
             {posts.length ? <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {posts.map((post) => <article key={post.id} className="overflow-hidden rounded-2xl border border-border/60 bg-card flex flex-col">
                 <img src={post.image} alt={post.imageAlt} width={1000} height={640} loading="lazy" className="w-full h-48 object-cover" />
-                <div className="p-6 flex flex-col flex-1 items-start"><h3 className="text-xl font-semibold tracking-tight">{post.title}</h3><p className="mt-4 mb-6 text-xs leading-relaxed text-muted-foreground"><time dateTime={post.date}>{formatBlogDate(post.date)}</time><span aria-hidden="true"> · </span>{post.categories.join(" · ")}</p><Link to="/blogs/$blogId" params={{ blogId: post.id }} aria-label={`Ver más: ${post.title}`} className="mt-auto rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90">Ver más</Link></div>
+                <div className="p-6 flex flex-col flex-1 items-start"><h3 className="text-xl font-semibold tracking-tight">{post.title}</h3><p className="mt-4 mb-6 text-xs leading-relaxed text-muted-foreground"><time dateTime={post.date}>{formatBlogDate(post.date)}</time><span aria-hidden="true"> · </span>{post.categories.join(" · ")}</p><Link to="/blogs/$blogId" params={{ blogId: post.id }} aria-label={`Ver más: ${post.title}`} className="mt-auto self-center rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90">Ver más</Link></div>
               </article>)}
             </div> : <div className="rounded-2xl border border-border bg-card px-6 py-16 text-center"><h3 className="text-xl font-semibold">No encontramos publicaciones</h3><p className="mt-3 text-muted-foreground">Prueba otro nombre o cambia la categoría.</p><button type="button" onClick={reset} className="mt-6 rounded-xl bg-primary px-5 py-3 text-primary-foreground font-semibold">Limpiar filtros</button></div>}
-            <p className="mt-8 text-xs text-muted-foreground">Publicaciones y fechas de ejemplo para revisar el diseño.</p>
           </div>
         </section>
       </main>

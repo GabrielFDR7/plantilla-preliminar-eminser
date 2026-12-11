@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/SectionHeading";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
@@ -49,10 +50,7 @@ export function ServiceCategorySection({ category, alternate }: { category: Serv
   return (
     <section id={category.id} aria-labelledby={`${category.id}-title`} className={`scroll-mt-6 py-16 sm:py-20 ${alternate ? "bg-muted/40" : "bg-background"}`}>
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
-        <div className="max-w-3xl mx-auto text-center mb-10">
-          <h2 id={`${category.id}-title`} className="text-3xl sm:text-4xl font-semibold tracking-tight">{category.title}</h2>
-          <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">{category.description}</p>
-        </div>
+        <SectionHeading id={`${category.id}-title`} title={category.title} subtitle={category.description} className="mb-10" />
         <Carousel setApi={setApi} opts={{ align: "start", slidesToScroll: 1 }} aria-label={`Servicios de ${category.title}`}>
           <CarouselContent className="-ml-6">
             {category.services.map((service) => <CarouselItem key={service.id} className="pl-6 basis-[90%] sm:basis-1/2 lg:basis-1/3 xl:basis-1/4"><ServiceCard service={service} /></CarouselItem>)}

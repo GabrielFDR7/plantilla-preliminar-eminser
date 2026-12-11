@@ -25,7 +25,6 @@ function ServicesPage() {
           </div>
         </header>
         {serviceCategories.map((category, index) => <ServiceCategorySection key={category.id} category={category} alternate={index % 2 === 1} />)}
-        <p className="max-w-[1440px] mx-auto px-5 sm:px-8 pb-10 text-sm text-muted-foreground">Imágenes de referencia y textos preliminares, sujetos a revisión por Eminser.</p>
       </main>
       <SiteFooter />
     </div>

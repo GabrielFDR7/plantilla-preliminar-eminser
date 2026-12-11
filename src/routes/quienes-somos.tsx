@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/SectionHeading";
 import { CorporateResponsibility } from "@/components/CorporateResponsibility";
 import { createFileRoute } from "@tanstack/react-router";
 import { Target, Eye } from "lucide-react";
@@ -39,16 +40,11 @@ function AboutPage() {
         </header>
         <section aria-labelledby="about-title" className="py-16 sm:py-24">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
-            <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-              <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">Misión y Visión</p>
-              <h2 id="about-title" className="text-3xl sm:text-4xl font-bold tracking-tight" style={{ lineHeight: "1.12" }}>Un propósito que nos une.<br />Un futuro que nos inspira.</h2>
-              <p className="mt-6 text-lg text-muted-foreground">Cuidamos los espacios pensando en las personas que los hacen posibles.</p>
-            </div>
+            <SectionHeading id="about-title" title="Misión y Visión" subtitle="El propósito que nos guía y el futuro que queremos construir." className="mb-12 sm:mb-16" />
             <div className="grid md:grid-cols-2 auto-rows-fr gap-6 sm:gap-8">
-              {purpose.map((item) => <article key={item.id} id={item.id} className="rounded-3xl border border-border/60 bg-card p-8 sm:p-12 lg:p-16 flex flex-col items-start">
+              {purpose.map((item) => <article key={item.id} id={item.id} className="rounded-3xl border border-border/60 bg-card p-8 sm:p-12 lg:p-16 flex flex-col items-center text-center">
                 <span className="grid place-items-center size-16 rounded-2xl bg-primary text-primary-foreground mb-8"><item.icon aria-hidden="true" className="size-8" /></span>
-                <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{item.subtitle}</p>
-                <h3 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight">{item.title}</h3>
+                <h3 className="text-3xl sm:text-4xl font-semibold tracking-tight">{item.title}</h3>
                 <p className="mt-6 text-lg leading-relaxed text-muted-foreground" style={{ textWrap: "pretty" }}>{item.description}</p>
               </article>)}
             </div>

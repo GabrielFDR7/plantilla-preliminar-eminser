@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/SectionHeading";
 import { Star } from "lucide-react";
 import {
   Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious,
@@ -19,11 +20,7 @@ export function Reviews() {
   return (
     <section id="reviews" aria-labelledby="reviews-title" className="py-20 sm:py-28 border-t border-border/40 bg-background">
       <div className="max-w-7xl mx-auto px-5">
-        <div className="max-w-2xl mx-auto text-center mb-12">
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">Reseñas</p>
-          <h2 id="reviews-title" className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground" style={{ lineHeight: "1.15" }}>Experiencias que nos inspiran</h2>
-          <p className="mt-4 text-muted-foreground">Reseñas ficticias para visualizar esta sección.</p>
-        </div>
+        <SectionHeading id="reviews-title" title="Reseñas" subtitle="Experiencias que nos inspiran a mejorar." className="mb-12" />
         <Carousel opts={{ align: "start", loop: true, slidesToScroll: 1 }} aria-label="Ocho reseñas de ejemplo" className="w-full">
           <CarouselContent className="-ml-6">
             {reviews.map((review, index) => (
@@ -42,7 +39,7 @@ export function Reviews() {
           </CarouselContent>
           <div className="mt-8 flex items-center justify-center gap-4">
             <CarouselPrevious aria-label="Reseña anterior" className="static size-11 translate-y-0" />
-            <span className="text-xs text-muted-foreground">8 reseñas de ejemplo</span>
+            <span className="text-xs text-muted-foreground">8 reseñas</span>
             <CarouselNext aria-label="Reseña siguiente" className="static size-11 translate-y-0" />
           </div>
         </Carousel>
