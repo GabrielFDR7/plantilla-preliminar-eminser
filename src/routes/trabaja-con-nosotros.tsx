@@ -1,8 +1,10 @@
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
+import { SectionHeading } from "@/components/SectionHeading";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { CompanySelect } from "@/components/CompanySelect";
 import { openOasisLink } from "@/lib/oasis";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Play } from "lucide-react";
 import { SiteNavigation } from "@/components/SiteNavigation";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
@@ -83,6 +85,22 @@ function CareersHero() {
   );
 }
 
+function StoryVideoButton({ title, light = false }: { title: string; light?: boolean }) {
+  return (
+    <div className="mt-auto pt-8 text-center">
+      <Dialog>
+        <DialogTrigger asChild>
+          <button type="button" aria-label={`Ver video: ${title}`} className={`inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-bold transition-colors ${light ? "bg-white text-brand hover:bg-white/90" : "bg-primary text-primary-foreground hover:bg-primary/90"}`}><Play aria-hidden="true" className="size-4" />Ver Video</button>
+        </DialogTrigger>
+        <DialogContent className="w-[calc(100%_-_2rem)] rounded-2xl">
+          <DialogHeader><DialogTitle className="pr-6 leading-relaxed">{title}</DialogTitle><DialogDescription>El video de esta historia estará disponible próximamente.</DialogDescription></DialogHeader>
+          <div className="flex aspect-video items-center justify-center rounded-xl bg-muted"><Play aria-hidden="true" className="size-12 text-primary" /></div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
 function CareersPage() {
   const [company, setCompany] = useState("");
   const [applicationError, setApplicationError] = useState(false);
@@ -99,9 +117,7 @@ function CareersPage() {
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <div className="grid lg:grid-cols-2 overflow-hidden rounded-3xl bg-card border border-border/60">
               <div className="p-8 sm:p-12 lg:p-14 self-center">
-                <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-4">El perfil Eminser</p>
-                <h2 id="perfil-title" className="text-3xl sm:text-4xl font-bold tracking-tight">Personas que hacen la diferencia</h2>
-                <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Buscamos personas comprometidas, con vocación de servicio y disposición para aprender. Si disfrutas trabajar en equipo y cuidar los detalles, queremos conocer tu talento.</p>
+                <SectionHeading id="perfil-title" title="El perfil Eminser" subtitle="Personas con vocación de servicio y ganas de crecer." />
                 <ul className="mt-7 space-y-4 text-muted-foreground">{["Responsabilidad y respeto por los demás.", "Actitud de servicio y trabajo en equipo.", "Ganas de aprender y aportar cada día."].map((trait) => <li key={trait} className="flex gap-3"><CheckCircle2 className="size-5 mt-0.5 shrink-0 text-primary" aria-hidden="true" />{trait}</li>)}</ul>
               </div>
               <img src={worker} alt="Imagen ilustrativa de un trabajador con uniforme azul y el pulgar arriba" width={1672} height={941} loading="lazy" className="h-full min-h-80 max-h-[620px] w-full object-cover object-right" />
@@ -109,35 +125,31 @@ function CareersPage() {
           </div>
         </section>
 
-        <section id="vacantes" aria-labelledby="postulate-title" className="pt-10 pb-20 sm:pt-12 sm:pb-28 bg-muted/40">
+        <section id="vacantes" aria-labelledby="postulate-title" className="pt-10 pb-8 sm:pt-12 sm:pb-10 bg-muted/40">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <div className="max-w-3xl mx-auto text-center mb-12">
-              <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">Encuentra tu próximo paso</p>
-              <h2 id="postulate-title" className="text-4xl sm:text-5xl font-bold tracking-tight">Postúlate</h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">Conoce nuestros perfiles y comparte tu hoja de vida a través del formulario oficial. Si tu perfil se ajusta a una vacante, el equipo se pondrá en contacto contigo.</p>
-              <div className="mt-8 flex justify-center text-left"><CompanySelect value={company} onChange={(value) => { setCompany(value); setApplicationError(false); }} /></div>
-              {applicationError && <p role="alert" className="mt-4 text-sm font-medium text-destructive">No pudimos abrir el formulario. Permite las ventanas emergentes e inténtalo de nuevo.</p>}
-              <p className="mt-4 text-sm text-muted-foreground">Los perfiles son de referencia; la disponibilidad y los requisitos se confirman durante el proceso. TSA: trabajo seguro en alturas.</p>
-            </div>
+            <SectionHeading id="postulate-title" title="Postúlate" subtitle="Elige tu empresa, encuentra tu perfil y comparte tu hoja de vida." className="mb-8" />
+            <div className="mb-12 flex flex-col items-center text-left"><CompanySelect value={company} onChange={(value) => { setCompany(value); setApplicationError(false); }} />
+              {applicationError && <p role="alert" className="mt-4 text-sm font-medium text-destructive">No pudimos abrir el formulario. Permite las ventanas emergentes e inténtalo de nuevo.</p>}</div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {roles.map((role) => <article key={role.title} className="overflow-hidden rounded-2xl bg-card border border-border/60 flex flex-col">
                 <img src={role.image} alt={role.alt} width={1000} height={640} loading="lazy" className="w-full h-56 object-cover" />
                 <div className="flex flex-col items-start flex-1 p-7 sm:p-8"><h3 className="text-xl font-semibold tracking-tight">{role.title}</h3><p className="mt-4 mb-7 text-base leading-relaxed text-muted-foreground">{role.description}</p><button type="button" onClick={apply} disabled={!company} aria-label={`Postúlate como ${role.title} (abre en otra pestaña)`} className="mt-auto rounded-xl bg-primary px-5 py-3 text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors disabled:cursor-not-allowed disabled:opacity-50">Postúlate acá</button></div>
               </article>)}
             </div>
+            <p className="mt-6 text-center text-xs text-muted-foreground">Perfiles de referencia, sujetos a disponibilidad. TSA: trabajo seguro en alturas.</p>
           </div>
         </section>
 
-        <section aria-labelledby="historias-title" className="py-20 sm:py-28">
+        <section aria-labelledby="historias-title" className="pt-10 pb-20 sm:pt-12 sm:pb-28">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-12"><p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">Las personas, primero</p><h2 id="historias-title" className="text-3xl sm:text-4xl font-bold tracking-tight">Historias que inspiran</h2><p className="mt-4 text-muted-foreground">Relatos ilustrativos para esta propuesta. Incorporaremos las historias reales del equipo en la versión final.</p></div>
+            <SectionHeading id="historias-title" title="Historias que inspiran" subtitle="Personas que encuentran nuevas oportunidades para crecer." className="mb-12" />
             <div className="space-y-8">
               <article className="grid md:grid-cols-2 overflow-hidden rounded-3xl bg-card border border-border/60">
                 <img src={team} alt="Equipo de trabajo en una imagen de referencia" width={1280} height={960} loading="lazy" className="w-full h-full min-h-80 object-cover" />
-                <div className="p-8 sm:p-12 self-center"><p className="text-sm text-primary font-semibold">Historia de ejemplo</p><h3 className="mt-4 text-2xl sm:text-3xl font-semibold tracking-tight">Un nuevo comienzo, un equipo a tu lado</h3><p className="mt-6 text-muted-foreground leading-relaxed">Dar el primer paso en un nuevo trabajo puede despertar muchas preguntas. En esta historia imaginamos a una persona que encuentra en sus compañeros apoyo para aprender, confianza para preguntar y un lugar donde aportar sus habilidades.</p><p className="mt-4 text-muted-foreground leading-relaxed">Con cada jornada, las pequeñas experiencias se convierten en aprendizajes y en motivos para seguir creciendo.</p></div>
+                <div className="p-8 sm:p-12 flex flex-col h-full"><p className="text-sm text-primary font-semibold">Historia de ejemplo</p><h3 className="mt-4 text-2xl sm:text-3xl font-semibold tracking-tight">Un nuevo comienzo, un equipo a tu lado</h3><p className="mt-6 text-muted-foreground leading-relaxed">Dar el primer paso en un nuevo trabajo puede despertar muchas preguntas. En esta historia imaginamos a una persona que encuentra en sus compañeros apoyo para aprender, confianza para preguntar y un lugar donde aportar sus habilidades.</p><p className="mt-4 text-muted-foreground leading-relaxed">Con cada jornada, las pequeñas experiencias se convierten en aprendizajes y en motivos para seguir creciendo.</p><StoryVideoButton title="Un nuevo comienzo, un equipo a tu lado" /></div>
               </article>
               <article className="grid md:grid-cols-2 overflow-hidden rounded-3xl bg-[#405386] text-white">
-                <div className="p-8 sm:p-12 self-center order-2 md:order-1"><p className="text-sm text-white/80 font-semibold">Historia de ejemplo</p><h3 className="mt-4 text-2xl sm:text-3xl font-semibold tracking-tight">Aprender para abrir nuevos caminos</h3><p className="mt-6 text-white/85 leading-relaxed">Este relato ilustrativo acompaña a alguien que descubre nuevas fortalezas al asumir los retos del día a día. La dedicación, la curiosidad y el trabajo en equipo le ayudan a mirar su futuro con nuevas posibilidades.</p><p className="mt-4 text-white/85 leading-relaxed">Una historia sobre el valor de aprender de otros y compartir lo que sabemos para avanzar juntos.</p></div>
+                <div className="p-8 sm:p-12 flex flex-col h-full order-2 md:order-1"><p className="text-sm text-white/80 font-semibold">Historia de ejemplo</p><h3 className="mt-4 text-2xl sm:text-3xl font-semibold tracking-tight">Aprender para abrir nuevos caminos</h3><p className="mt-6 text-white/85 leading-relaxed">Este relato ilustrativo acompaña a alguien que descubre nuevas fortalezas al asumir los retos del día a día. La dedicación, la curiosidad y el trabajo en equipo le ayudan a mirar su futuro con nuevas posibilidades.</p><p className="mt-4 text-white/85 leading-relaxed">Una historia sobre el valor de aprender de otros y compartir lo que sabemos para avanzar juntos.</p><StoryVideoButton title="Aprender para abrir nuevos caminos" light /></div>
                 <img src={cleaning} alt="Profesional de servicios en una imagen de referencia" width={1920} height={1088} loading="lazy" className="w-full h-full min-h-80 object-cover object-right order-1 md:order-2" />
               </article>
             </div>

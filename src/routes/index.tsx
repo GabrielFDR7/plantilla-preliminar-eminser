@@ -1,10 +1,12 @@
+import { SectionHeading } from "@/components/SectionHeading";
+import { ClientsCarousel } from "@/components/ClientsCarousel";
 import { BlogPreview } from "@/components/BlogPreview";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNavigation } from "@/components/SiteNavigation";
 import { Reviews } from "@/components/Reviews";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  HeartHandshake, Users, Target, ShieldCheck, ArrowRight,
+  HeartHandshake, Target, ShieldCheck, ArrowRight,
 } from "lucide-react";
 import { ServicesBuilding } from "@/components/ServicesBuilding";
 import heroBg from "@/assets/hero-cleaning-navy.png";
@@ -31,6 +33,7 @@ function LandingPage() {
       <Services />
       <Statistics />
       <ValueProposition />
+      <ClientsCarousel />
       <BlogPreview />
       <Reviews />
       <FinalCTA />
@@ -80,12 +83,12 @@ function Hero() {
                 Solicita una cotización
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              <a
-                href="#nosotros"
+              <Link
+                to="/trabaja-con-nosotros"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 text-white px-7 py-3.5 text-sm font-medium hover:bg-white/20 backdrop-blur-sm transition-all duration-200 active:scale-[0.97]"
               >
-                Conócenos
-              </a>
+                Trabaja con nosotros
+              </Link>
             </div>
           </ScrollReveal>
         </div>
@@ -100,15 +103,7 @@ function Services() {
     <section id="servicios" className="py-28 bg-card">
       <div className="max-w-7xl mx-auto px-5">
         <ScrollReveal>
-          <div className="text-center mb-16 max-w-2xl mx-auto">
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">Servicios</p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground" style={{ lineHeight: "1.15" }}>
-              Cuidamos cada espacio de tu edificio
-            </h2>
-            <p className="mt-4 text-muted-foreground" style={{ textWrap: "pretty" }}>
-              De la cubierta al sótano: recorre el edificio y descubre el servicio que prestamos en cada una de sus zonas.
-            </p>
-          </div>
+          <SectionHeading title="Servicios" subtitle="Explora las soluciones para cada zona de tu edificio." className="mb-16" />
         </ScrollReveal>
 
         <ScrollReveal>
@@ -130,12 +125,7 @@ function Statistics() {
   return (
     <section id="estadisticas" aria-labelledby="estadisticas-titulo" className="bg-[#405386] py-20 sm:py-28 text-white">
       <div className="max-w-6xl mx-auto px-5">
-        <div className="max-w-2xl mx-auto text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-highlight mb-3">Eminser en cifras</p>
-          <h2 id="estadisticas-titulo" className="text-3xl sm:text-4xl font-bold tracking-tight" style={{ lineHeight: "1.15" }}>
-            Un equipo que crece. Un alcance que conecta.
-          </h2>
-        </div>
+        <SectionHeading id="estadisticas-titulo" title="Eminser en cifras" subtitle="Personas, clientes y ciudades que nos conectan." inverse />
         <dl className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/15">
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col items-center px-5 text-center">
@@ -145,7 +135,6 @@ function Statistics() {
             </div>
           ))}
         </dl>
-        <p className="mt-12 text-center text-xs text-white/50">Cifras de ejemplo para esta propuesta de diseño.</p>
       </div>
     </section>
   );
@@ -184,12 +173,7 @@ function ValueProposition() {
     <section id="nosotros" className="py-28 border-y border-border/40">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
         <ScrollReveal>
-          <div className="text-center mb-16">
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">Propuesta de valor</p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground" style={{ lineHeight: "1.15" }}>
-              Tres pilares para cuidar lo que importa
-            </h2>
-          </div>
+          <SectionHeading title="Propuesta de valor" subtitle="Soluciones a tu medida, confianza y personas con propósito." className="mb-16" />
         </ScrollReveal>
 
         <div className="grid auto-rows-fr lg:grid-cols-3 gap-8">
@@ -232,13 +216,7 @@ function FinalCTA() {
 
       <div className="relative z-10 max-w-2xl mx-auto px-5 text-center">
         <ScrollReveal>
-          <Users className="w-10 h-10 text-brand-highlight mx-auto mb-6" />
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white" style={{ lineHeight: "1.15" }}>
-            Tu talento tiene un lugar en Eminser
-          </h2>
-          <p className="mt-4 text-white/80 max-w-md mx-auto" style={{ textWrap: "pretty" }}>
-            Súmate a un equipo que cuida los espacios y valora a las personas. Conoce nuestras vacantes y encuentra una oportunidad para aportar tu talento y crecer con nosotros.
-          </p>
+          <SectionHeading title="Trabaja con nosotros" subtitle="Conoce nuestras vacantes y encuentra tu próxima oportunidad." inverse />
           <Link
             to="/trabaja-con-nosotros"
             className="mt-8 inline-flex items-center gap-2 rounded-xl border border-white/35 bg-brand text-white px-8 py-4 text-sm font-semibold hover:bg-brand/90 transition-all duration-200 active:scale-[0.97] shadow-lg shadow-black/15"

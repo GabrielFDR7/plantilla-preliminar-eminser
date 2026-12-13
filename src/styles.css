@@ -361,3 +361,26 @@
   transform: translateY(0) !important;
   filter: blur(0) !important;
 }
+
+/* Carrusel continuo de clientes: cada grupo tiene el mismo ancho para cerrar el bucle. */
+@keyframes clients-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.clients-marquee-track {
+  animation: clients-marquee 34s linear infinite;
+  will-change: transform;
+}
+.clients-marquee:hover .clients-marquee-track,
+.clients-marquee:focus-within .clients-marquee-track {
+  animation-play-state: paused;
+}
+.clients-logo-card:hover .clients-logo-image {
+  filter: grayscale(0);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .clients-marquee-track { animation: none; width: 100%; }
+  .clients-marquee-group { width: 100%; flex-wrap: wrap; justify-content: center; padding-right: 0; }
+  .clients-marquee-copy { display: none; }
+}

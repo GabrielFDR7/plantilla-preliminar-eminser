@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/SectionHeading";
 import { useCallback, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -40,10 +41,7 @@ export function CompanyHistory() {
   return (
     <section id="historia" aria-labelledby="historia-title" className="bg-muted/40 py-20 sm:py-28 overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
-        <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">Nuestra trayectoria</p>
-        <h2 id="historia-title" className="text-3xl sm:text-4xl font-bold tracking-tight">Una historia que seguimos construyendo</h2>
-        <p className="mt-4 max-w-2xl text-muted-foreground">Recorre los años y descubre los momentos de nuestro camino.</p>
-        <p className="mt-3 text-xs text-muted-foreground">Cronología de ejemplo: años, hitos e imágenes pendientes de validación.</p>
+        <SectionHeading id="historia-title" title="Nuestra historia" subtitle="Los momentos que han marcado nuestro camino." />
 
         <div role="group" aria-label="Seleccionar año de la historia" className="relative mt-12 flex items-center gap-8 sm:gap-12 overflow-x-auto pb-6 border-b border-border">
           {milestones.map((milestone, index) => <button key={milestone.year} ref={(node) => { yearRefs.current[index] = node; }} type="button" aria-pressed={selected === index} aria-controls={`historia-${milestone.year}`} onClick={() => api?.scrollTo(index)} onKeyDown={(event) => {
@@ -54,7 +52,7 @@ export function CompanyHistory() {
             else if (event.key === "End") next = milestones.length - 1;
             else return;
             event.preventDefault(); api?.scrollTo(next); yearRefs.current[next]?.focus();
-          }} className={`shrink-0 min-w-20 sm:min-w-28 h-24 sm:h-32 font-bold tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg ${selected === index ? "text-5xl sm:text-7xl text-foreground" : "text-2xl sm:text-4xl text-muted-foreground hover:text-foreground"}`}>{milestone.year}</button>)}
+          }} className={`shrink-0 min-w-20 sm:min-w-24 h-14 sm:h-16 font-semibold tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg ${selected === index ? "text-2xl sm:text-3xl text-primary underline underline-offset-8" : "text-xl sm:text-2xl text-muted-foreground hover:text-foreground"}`}>{milestone.year}</button>)}
         </div>
 
         <div ref={viewportRef} className="overflow-hidden mt-10" role="region" aria-roledescription="carrusel" aria-label="Hitos de nuestra historia">

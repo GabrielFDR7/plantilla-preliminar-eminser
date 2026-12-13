@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/SectionHeading";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { FileText, ExternalLink } from "lucide-react";
@@ -44,8 +45,8 @@ function ElectronicServices() {
   return (
     <section id="servicios-electronicos" aria-labelledby="electronic-title" className="py-16 sm:py-20">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
-        <div className="max-w-3xl mb-10"><p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">Tu información, a la mano</p><h2 id="electronic-title" className="text-3xl sm:text-4xl font-bold tracking-tight">Servicios Electrónicos</h2><p className="mt-4 text-lg text-muted-foreground">Elige tu empresa para ver tus documentos y generar tus certificados.</p></div>
-        <div className="mb-10"><CompanySelect value={company} onChange={(value) => { setCompany(value); setCertificateError(false); }} /></div>
+        <SectionHeading id="electronic-title" title="Servicios Electrónicos" subtitle="Elige tu empresa para ver tus documentos y generar tus certificados." className="mb-10" />
+        <div className="mb-10 flex justify-center text-left"><CompanySelect value={company} onChange={(value) => { setCompany(value); setCertificateError(false); }} /></div>
         {company && <div className="grid lg:grid-cols-[300px_minmax(0,1fr)] gap-6 sm:gap-8 items-start">
           <div className="space-y-3" role="group" aria-label="Documentos y certificados para empleados">
             {resources.map((resource) => {
@@ -54,7 +55,6 @@ function ElectronicServices() {
               return resource.type === "pdf" ? <button key={resource.id} type="button" onClick={() => setActive(resource)} aria-pressed={active.id === resource.id} aria-controls="employee-pdf-viewer" className={style}>{content}</button> : <button key={resource.id} type="button" onClick={() => handleCertificate(resource.programId)} className={style}>{content}</button>;
             })}
             {certificateError && <p role="alert" className="text-sm font-medium text-destructive">No pudimos abrir el certificado. Permite las ventanas emergentes e inténtalo de nuevo.</p>}
-            <p className="pt-2 text-xs text-muted-foreground leading-relaxed">Los manuales y guías son documentos de ejemplo para revisión.</p>
           </div>
           <div id="employee-pdf-viewer" className="min-w-0 rounded-2xl overflow-hidden border border-border bg-card">
             <div className="flex flex-wrap items-center justify-between gap-4 p-5 border-b border-border"><h3 className="text-lg font-semibold" aria-live="polite">{active.title}</h3><div className="flex flex-wrap gap-3"><a href={active.url} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-border px-4 py-2 text-sm font-semibold hover:bg-muted">Abrir PDF<span className="sr-only"> (nueva pestaña)</span></a><a href={active.url} download className="rounded-lg bg-primary text-primary-foreground px-4 py-2 text-sm font-semibold hover:bg-primary/90">Descargar PDF</a></div></div>
@@ -80,7 +80,7 @@ function EmployeesPage() {
         <ElectronicServices />
         <EmployeeCalendar />
         <section aria-labelledby="faq-title" className="py-16 sm:py-20">
-          <div className="max-w-4xl mx-auto px-5 sm:px-8"><div className="text-center mb-10"><p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">Estamos para orientarte</p><h2 id="faq-title" className="text-3xl sm:text-4xl font-bold tracking-tight">Preguntas Frecuentes</h2></div><div className="space-y-4">{questions.map((item) => <details key={item.question} className="rounded-2xl bg-card border border-border px-6 py-5"><summary className="cursor-pointer font-semibold text-base sm:text-lg">{item.question}</summary><p className="mt-4 text-base text-muted-foreground leading-relaxed">{item.answer}</p></details>)}</div></div>
+          <div className="max-w-4xl mx-auto px-5 sm:px-8"><SectionHeading id="faq-title" title="Preguntas frecuentes" subtitle="Resuelve tus dudas sobre el portal de empleados." className="mb-10" /><div className="space-y-4">{questions.map((item) => <details key={item.question} className="rounded-2xl bg-card border border-border px-6 py-5"><summary className="cursor-pointer font-semibold text-base sm:text-lg">{item.question}</summary><p className="mt-4 text-base text-muted-foreground leading-relaxed">{item.answer}</p></details>)}</div></div>
         </section>
       </main>
       <SiteFooter />

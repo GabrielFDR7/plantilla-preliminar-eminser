@@ -11,7 +11,7 @@ export const Route = createFileRoute("/blogs/$blogId")({
   },
   component: BlogArticlePage,
   head: ({ loaderData }) => ({ meta: [{ title: loaderData ? `${loaderData.title} | Eminser` : "Publicación no encontrada | Eminser" }, ...(loaderData ? [{ name: "description", content: loaderData.excerpt }] : [])] }),
-  notFoundComponent: () => <div className="min-h-screen bg-background text-foreground"><SiteNavigation /><main className="max-w-3xl mx-auto px-5 py-24 text-center"><h1 className="text-3xl font-bold">Publicación no encontrada</h1><p className="mt-4 text-muted-foreground">El artículo no existe o ya no está disponible.</p><Link to="/blog" className="inline-block mt-8 rounded-xl bg-primary px-6 py-3 text-primary-foreground font-semibold">Volver al blog</Link></main><SiteFooter /></div>,
+  notFoundComponent: () => <div className="min-h-screen bg-background text-foreground"><SiteNavigation /><main className="max-w-3xl mx-auto px-5 py-24 text-center"><h1 className="text-3xl font-bold">Publicación no encontrada</h1><p className="mt-4 text-muted-foreground">El artículo no existe o ya no está disponible.</p><Link to="/blog" className="block w-fit mx-auto mt-8 rounded-xl bg-primary px-6 py-3 text-primary-foreground font-semibold">Volver al blog</Link></main><SiteFooter /></div>,
 });
 
 function BlogArticlePage() {
@@ -32,8 +32,7 @@ function BlogArticlePage() {
           <div className="max-w-3xl mx-auto mt-12 sm:mt-16">
             <p className="text-xl leading-relaxed text-foreground">{post.excerpt}</p>
             {post.body.map((section) => <section key={section.heading} className="mt-10"><h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">{section.heading}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph} className="mt-5 text-lg leading-relaxed text-muted-foreground">{paragraph}</p>)}</section>)}
-            <p className="mt-12 border-t border-border pt-6 text-sm text-muted-foreground">Artículo de ejemplo. El contenido y la fecha son provisionales.</p>
-            <Link to="/blog" className="inline-block mt-8 rounded-xl bg-primary px-6 py-3 text-primary-foreground font-semibold hover:bg-primary/90">Ver más publicaciones</Link>
+            <Link to="/blog" className="block w-fit mx-auto mt-8 rounded-xl bg-primary px-6 py-3 text-primary-foreground font-semibold hover:bg-primary/90">Ver más publicaciones</Link>
           </div>
         </article>
       </main>

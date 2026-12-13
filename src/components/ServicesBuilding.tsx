@@ -1,10 +1,11 @@
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import {
   ArrowRight, BugOff, Coffee, MousePointerClick, ShieldCheck, Sparkles, Sprout, Wrench,
   type LucideIcon,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
+import buildingRender from "@/assets/facilities-building-render.png";
 
 type ServiceId = "aseo" | "cafeteria" | "mantenimiento" | "jardineria" | "fumigacion";
 
@@ -76,27 +77,13 @@ const SERVICES: Service[] = [
   },
 ];
 
-type Rect = { x: number; y: number; width: number; height: number };
-
-/** Interactive area of each zone in the SVG (also used as its highlight). */
-const ZONE_AREAS: Record<ServiceId, Rect[]> = {
-  mantenimiento: [{ x: 168, y: 30, width: 304, height: 96 }],
-  aseo: [{ x: 176, y: 126, width: 288, height: 248 }],
-  cafeteria: [{ x: 176, y: 374, width: 288, height: 98 }],
-  jardineria: [
-    { x: 4, y: 334, width: 168, height: 138 },
-    { x: 468, y: 334, width: 168, height: 138 },
-  ],
-  fumigacion: [{ x: 176, y: 476, width: 288, height: 116 }],
-};
-
-/** Where each numbered marker sits (on the edge of its zone). */
-const MARKERS: Record<ServiceId, { cx: number; cy: number }> = {
-  mantenimiento: { cx: 168, cy: 78 },
-  aseo: { cx: 464, cy: 160 },
-  cafeteria: { cx: 176, cy: 423 },
-  jardineria: { cx: 88, cy: 334 },
-  fumigacion: { cx: 464, cy: 534 },
+// Posiciones porcentuales sobre el render; mantienen su ubicación al redimensionar.
+const MARKERS: Record<ServiceId, { x: number; y: number }> = {
+  mantenimiento: { x: 58, y: 10 },
+  aseo: { x: 64, y: 38 },
+  cafeteria: { x: 75, y: 64 },
+  jardineria: { x: 14, y: 72 },
+  fumigacion: { x: 58, y: 86 },
 };
 
 export function ServicesBuilding() {
@@ -123,17 +110,17 @@ export function ServicesBuilding() {
   };
 
   return (
-    <div className="grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-8 lg:gap-12 items-center">
+    <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
       {/* Building */}
-      <div className="rounded-2xl border border-border/60 bg-background overflow-hidden shadow-[0_1px_3px_0_rgba(0,0,0,0.04)]">
+      <div className="self-start rounded-3xl border border-border/60 bg-[#f1f3f6] overflow-hidden shadow-[0_16px_48px_-24px_rgba(37,53,114,0.25)]">
         <BuildingIllustration active={active} explored={explored} onSelect={select} />
       </div>
 
       {/* Detail */}
-      <div>
+      <div className="flex flex-col">
         <p className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
           <MousePointerClick className="w-4 h-4 text-primary flex-shrink-0" />
-          Pasa el cursor o toca cada zona del edificio.
+          Selecciona un punto del edificio para explorar el servicio.
         </p>
 
         <div role="tablist" aria-label="Servicios" className="flex flex-wrap gap-2 mb-5">
@@ -173,7 +160,7 @@ export function ServicesBuilding() {
           })}
         </div>
 
-        <div className="rounded-2xl border border-border/60 bg-background p-7 sm:p-8 shadow-[0_1px_3px_0_rgba(0,0,0,0.04)]">
+        <div className="flex flex-1 flex-col justify-center rounded-3xl border border-border/60 bg-background p-8 sm:p-10 shadow-[0_1px_3px_0_rgba(0,0,0,0.04)]">
           {/* All panels share one grid cell so the card keeps the height of the longest one. */}
           <div className="grid">
             {SERVICES.map((s) => {
@@ -196,12 +183,12 @@ export function ServicesBuilding() {
                     <p className="text-xs font-semibold uppercase tracking-widest text-primary">{s.zone}</p>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground" style={{ lineHeight: "1.2" }}>
+                  <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground" style={{ lineHeight: "1.2" }}>
                     {s.title}
                   </h3>
 
                   {s.paragraphs.map((p) => (
-                    <p key={p} className="mt-3 text-muted-foreground leading-relaxed" style={{ textWrap: "pretty" }}>
+                    <p key={p} className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed" style={{ textWrap: "pretty" }}>
                       {p}
                     </p>
                   ))}
@@ -230,304 +217,27 @@ export function ServicesBuilding() {
   );
 }
 
-/* ─── SVG illustration ─── */
-
-function BuildingIllustration({
-  active,
-  explored,
-  onSelect,
-}: {
+/* ─── Render arquitectónico con puntos interactivos ─── */
+function BuildingIllustration({ active, explored, onSelect }: {
   active: ServiceId;
   explored: boolean;
   onSelect: (id: ServiceId) => void;
 }) {
-  const zone = (id: ServiceId, drawing: ReactNode) => (
-    <g key={id} className="cursor-pointer" onMouseEnter={() => onSelect(id)} onClick={() => onSelect(id)}>
-      {drawing}
-      {ZONE_AREAS[id].map((a, i) => (
-        <rect
-          key={i}
-          {...a}
-          rx={12}
-          fill="var(--primary)"
-          stroke="var(--primary)"
-          strokeWidth={2}
-          vectorEffect="non-scaling-stroke"
-          style={{
-            fillOpacity: active === id ? 0.1 : 0,
-            strokeOpacity: active === id ? 0.9 : 0,
-            transition: "fill-opacity 300ms ease, stroke-opacity 300ms ease",
-          }}
-        />
-      ))}
-    </g>
-  );
-
   return (
-    <svg
-      viewBox="0 0 640 600"
-      className="building-illustration block w-full h-auto select-none"
-      role="img"
-      aria-labelledby="bld-title"
-    >
-      <title id="bld-title">Edificio ilustrado con las zonas donde prestamos cada servicio</title>
-      <defs>
-        <linearGradient id="bld-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="var(--b-sky-top)" />
-          <stop offset="1" stopColor="var(--b-sky-bottom)" />
-        </linearGradient>
-        <pattern id="bld-soil" width="18" height="18" patternUnits="userSpaceOnUse">
-          <circle cx="4" cy="5" r="1.3" fill="var(--b-earth-dark)" />
-          <circle cx="13" cy="13" r="1" fill="var(--b-earth-dark)" />
-        </pattern>
-      </defs>
-
-      {/* Background */}
-      <rect width="640" height="470" fill="url(#bld-sky)" />
-      <g fill="var(--b-cloud)">
-        <ellipse cx="96" cy="100" rx="36" ry="11" />
-        <ellipse cx="114" cy="91" rx="20" ry="11" />
-        <ellipse cx="556" cy="96" rx="30" ry="9" />
-        <ellipse cx="540" cy="89" rx="16" ry="9" />
-      </g>
-      <rect y="470" width="640" height="130" fill="var(--b-earth)" />
-      <rect y="470" width="640" height="130" fill="url(#bld-soil)" />
-      <rect y="467" width="640" height="5" fill="var(--b-slab)" />
-
-      {/* 3 · Mantenimiento — cubierta */}
-      {zone("mantenimiento", <Rooftop />)}
-      {/* 1 · Aseo — pisos de oficina */}
-      {zone("aseo", <OfficeFloors />)}
-      {/* 2 · Cafetería — primer piso */}
-      {zone("cafeteria", <GroundFloor />)}
-      {/* 4 · Jardinería — zonas verdes */}
-      {zone("jardineria", <Gardens />)}
-      {/* 5 · Fumigación — sótano */}
-      {zone("fumigacion", <Basement />)}
-
-      {/* Numbered markers */}
-      {SERVICES.map((s, i) => {
-        const { cx, cy } = MARKERS[s.id];
-        const isActive = active === s.id;
-        return (
-          <g key={s.id} className="cursor-pointer" onMouseEnter={() => onSelect(s.id)} onClick={() => onSelect(s.id)}>
-            {!explored && !isActive && (
-              <circle cx={cx} cy={cy} r={13} fill="none" stroke="var(--primary)" strokeWidth={2} className="bld-ping" />
-            )}
-            <circle
-              cx={cx}
-              cy={cy}
-              r={13}
-              stroke="var(--primary)"
-              strokeWidth={2}
-              style={{ fill: isActive ? "var(--primary)" : "var(--card)", transition: "fill 200ms ease" }}
-            />
-            <text
-              x={cx}
-              y={cy}
-              textAnchor="middle"
-              dominantBaseline="central"
-              fontSize={12}
-              fontWeight={700}
-              style={{ fill: isActive ? "var(--primary-foreground)" : "var(--primary)", transition: "fill 200ms ease" }}
-            >
-              {i + 1}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-function Rooftop() {
-  return (
-    <g>
-      {/* Water tank */}
-      <rect x="210" y="98" width="4" height="18" fill="var(--b-frame)" />
-      <rect x="246" y="98" width="4" height="18" fill="var(--b-frame)" />
-      <rect x="200" y="64" width="60" height="36" rx="7" fill="var(--b-equip)" />
-      <rect x="200" y="75" width="60" height="2.5" fill="var(--b-equip-dark)" />
-      <rect x="200" y="88" width="60" height="2.5" fill="var(--b-equip-dark)" />
-      {/* HVAC units */}
-      <rect x="282" y="80" width="62" height="36" rx="3" fill="var(--b-equip)" />
-      <circle cx="313" cy="98" r="11" fill="var(--b-equip-dark)" />
-      <path d="M313 89v18M304 98h18" stroke="var(--b-equip)" strokeWidth="2.5" strokeLinecap="round" />
-      <rect x="352" y="90" width="42" height="26" rx="3" fill="var(--b-equip)" />
-      <path d="M359 97h28M359 103h28M359 109h28" stroke="var(--b-equip-dark)" strokeWidth="2" />
-      {/* Access hut + antenna */}
-      <rect x="408" y="74" width="44" height="42" fill="var(--b-facade-side)" />
-      <rect x="404" y="69" width="52" height="6" rx="2" fill="var(--b-slab)" />
-      <rect x="422" y="88" width="16" height="28" rx="1.5" fill="var(--b-frame)" />
-      <path d="M446 69V42" stroke="var(--b-frame)" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M440 52h12M442 46h8" stroke="var(--b-frame)" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="446" cy="39" r="3" fill="var(--primary)" />
-      {/* Parapet */}
-      <rect x="174" y="114" width="292" height="12" rx="2" fill="var(--b-slab)" />
-    </g>
-  );
-}
-
-function OfficeFloors() {
-  const floors = [0, 1, 2, 3];
-  const cols = [0, 1, 2, 3, 4];
-  return (
-    <g>
-      <rect x="180" y="126" width="280" height="248" fill="var(--b-facade)" />
-      <rect x="180" y="126" width="8" height="248" fill="var(--b-facade-side)" />
-      <rect x="452" y="126" width="8" height="248" fill="var(--b-facade-side)" />
-      {floors.map((f) => {
-        const y0 = 126 + f * 62;
-        return (
-          <g key={f}>
-            {cols.map((c) => {
-              const x = 198 + c * 51;
-              const y = y0 + 10;
-              return (
-                <g key={c}>
-                  <rect x={x} y={y} width="40" height="38" rx="2" fill="var(--b-glass)" />
-                  <path d={`M${x + 6} ${y + 38}L${x + 24} ${y}h9L${x + 15} ${y + 38}z`} fill="var(--b-glass-hi)" opacity="0.55" />
-                  <rect x={x - 2} y={y + 38} width="44" height="3" rx="1" fill="var(--b-slab)" />
-                </g>
-              );
-            })}
-            <rect x="180" y={y0 + 56} width="280" height="6" fill="var(--b-slab)" />
-          </g>
-        );
-      })}
-      {/* Window-cleaning gondola */}
-      <path d="M364 126V252M416 126V252" stroke="var(--b-frame)" strokeWidth="1.2" />
-      <rect x="350" y="252" width="80" height="3" rx="1" fill="var(--b-frame)" />
-      <path d="M354 255v12M376 255v12M404 255v12M426 255v12" stroke="var(--b-frame)" strokeWidth="1.5" />
-      <rect x="348" y="266" width="84" height="7" rx="1.5" fill="var(--primary)" />
-    </g>
-  );
-}
-
-function Awning({ x, y, segments, segment }: { x: number; y: number; segments: number; segment: number }) {
-  const r = segment / 2;
-  return (
-    <g>
-      {Array.from({ length: segments }, (_, i) => {
-        const sx = x + i * segment;
-        return (
-          <path
-            key={i}
-            d={`M${sx} ${y}h${segment}v8a${r} ${r} 0 0 1 ${-segment} 0z`}
-            fill={i % 2 === 0 ? "var(--primary)" : "var(--b-awning-alt)"}
-          />
-        );
-      })}
-    </g>
-  );
-}
-
-function CafeWindow({ x }: { x: number }) {
-  const spots = [x + 20, x + 56];
-  return (
-    <g>
-      <rect x={x} y="404" width="76" height="56" rx="2" fill="var(--b-warm)" />
-      {spots.map((cx) => (
-        <g key={cx} fill="var(--b-ink)">
-          <path d={`M${cx} 404v9`} stroke="var(--b-ink)" strokeWidth="1.2" />
-          <path d={`M${cx - 6} 419a6 6 0 0 1 12 0z`} />
-          <rect x={cx - 4} y="438" width="6" height="6" rx="1" />
-          <rect x={cx - 11} y="444" width="22" height="3" rx="1" />
-          <rect x={cx - 1} y="447" width="2" height="13" />
-        </g>
-      ))}
-      <rect x={x - 2} y="460" width="80" height="3" rx="1" fill="var(--b-slab)" />
-    </g>
-  );
-}
-
-function GroundFloor() {
-  return (
-    <g>
-      <rect x="180" y="374" width="280" height="96" fill="var(--b-facade)" />
-      <rect x="180" y="374" width="8" height="96" fill="var(--b-facade-side)" />
-      <rect x="452" y="374" width="8" height="96" fill="var(--b-facade-side)" />
-      <CafeWindow x={198} />
-      <CafeWindow x={366} />
-      <Awning x={194} y={386} segments={6} segment={14} />
-      <Awning x={362} y={386} segments={6} segment={14} />
-      {/* Entrance */}
-      <rect x="288" y="396" width="64" height="74" rx="2" fill="var(--b-glass)" />
-      <path d="M294 470L312 396h7L301 470z" fill="var(--b-glass-hi)" opacity="0.5" />
-      <rect x="319" y="396" width="2" height="74" fill="var(--b-facade)" />
-      <rect x="313" y="426" width="2" height="16" rx="1" fill="var(--b-facade)" />
-      <rect x="325" y="426" width="2" height="16" rx="1" fill="var(--b-facade)" />
-      <rect x="280" y="386" width="80" height="6" rx="2" fill="var(--b-frame)" />
-    </g>
-  );
-}
-
-function Gardens() {
-  return (
-    <g>
-      {/* Left */}
-      <path d="M0 472V458Q90 446 176 458V472Z" fill="var(--b-lawn)" />
-      <rect x="76" y="396" width="9" height="66" rx="2" fill="var(--b-trunk)" />
-      <circle cx="58" cy="404" r="20" fill="var(--b-leaf-dark)" />
-      <circle cx="104" cy="402" r="21" fill="var(--b-leaf-dark)" />
-      <circle cx="80" cy="384" r="30" fill="var(--b-leaf)" />
-      <circle cx="70" cy="373" r="11" fill="var(--b-leaf-hi)" opacity="0.7" />
-      <ellipse cx="32" cy="458" rx="22" ry="12" fill="var(--b-leaf)" />
-      <rect x="118" y="444" width="54" height="24" rx="12" fill="var(--b-leaf-dark)" />
-      <g fill="var(--b-flower)">
-        <circle cx="130" cy="451" r="2.5" />
-        <circle cx="146" cy="447" r="2.5" />
-        <circle cx="160" cy="453" r="2.5" />
-        <circle cx="24" cy="452" r="2.2" />
-        <circle cx="40" cy="455" r="2.2" />
-      </g>
-      {/* Right */}
-      <path d="M464 472V458Q550 446 640 458V472Z" fill="var(--b-lawn)" />
-      <rect x="566" y="430" width="7" height="34" rx="2" fill="var(--b-trunk)" />
-      <ellipse cx="569" cy="398" rx="22" ry="48" fill="var(--b-leaf-dark)" />
-      <ellipse cx="563" cy="392" rx="9" ry="32" fill="var(--b-leaf)" opacity="0.8" />
-      <ellipse cx="502" cy="456" rx="28" ry="14" fill="var(--b-leaf)" />
-      <ellipse cx="616" cy="460" rx="20" ry="11" fill="var(--b-leaf-dark)" />
-      <g fill="var(--b-flower)">
-        <circle cx="490" cy="450" r="2.5" />
-        <circle cx="506" cy="446" r="2.5" />
-        <circle cx="518" cy="453" r="2.5" />
-        <circle cx="610" cy="455" r="2.2" />
-      </g>
-    </g>
-  );
-}
-
-function Basement() {
-  return (
-    <g>
-      <rect x="184" y="480" width="272" height="106" rx="4" fill="var(--b-foundation)" />
-      <rect x="194" y="490" width="252" height="86" rx="2" fill="var(--b-basement)" />
-      <rect x="194" y="570" width="252" height="6" fill="var(--b-slab)" />
-      {/* Pipes */}
-      <path d="M194 502H446" stroke="var(--b-pipe)" strokeWidth="6" />
-      <path d="M194 514H410" stroke="var(--b-pipe)" strokeWidth="3" />
-      <rect x="258" y="497" width="6" height="10" fill="var(--b-equip-dark)" />
-      <rect x="338" y="497" width="6" height="10" fill="var(--b-equip-dark)" />
-      <path d="M424 502V570" stroke="var(--b-pipe)" strokeWidth="6" />
-      <circle cx="424" cy="532" r="5" fill="var(--b-equip-dark)" />
-      {/* Micro-nebulizer */}
-      <rect x="287" y="531" width="12" height="6" rx="2" fill="var(--b-frame)" />
-      <rect x="282" y="536" width="22" height="34" rx="6" fill="var(--primary)" />
-      <path d="M304 546C318 546 318 530 330 530" stroke="var(--b-frame)" strokeWidth="2" fill="none" />
-      <path d="M330 530l10-4" stroke="var(--b-frame)" strokeWidth="3" strokeLinecap="round" />
-      <g fill="var(--primary)" opacity="0.25">
-        <circle cx="350" cy="522" r="5" />
-        <circle cx="360" cy="515" r="7" />
-        <circle cx="372" cy="523" r="6" />
-        <circle cx="363" cy="531" r="4" />
-        <circle cx="381" cy="513" r="4" />
-      </g>
-      {/* Bait stations */}
-      <rect x="214" y="554" width="36" height="16" rx="3" fill="var(--b-ink)" />
-      <path d="M228 570v-5a4 4 0 0 1 8 0v5z" fill="var(--b-basement)" />
-      <rect x="380" y="554" width="36" height="16" rx="3" fill="var(--b-ink)" />
-      <path d="M394 570v-5a4 4 0 0 1 8 0v5z" fill="var(--b-basement)" />
-    </g>
+    <div className="relative isolate">
+      <img src={buildingRender} alt="Render arquitectónico en corte de un edificio corporativo con oficinas, cafetería, jardines, cubierta técnica y sótano" width={1122} height={1402} loading="lazy" className="block h-auto w-full select-none" draggable={false} />
+      <div role="group" aria-label="Zonas interactivas del edificio">
+        {SERVICES.map((service, index) => {
+          const marker = MARKERS[service.id];
+          const selected = active === service.id;
+          return (
+            <button key={service.id} type="button" aria-label={`Explorar ${service.short}: ${service.zone}`} aria-pressed={selected} aria-controls={`servicio-panel-${service.id}`} onMouseEnter={() => onSelect(service.id)} onFocus={() => onSelect(service.id)} onClick={() => onSelect(service.id)} style={{ left: `${marker.x}%`, top: `${marker.y}%` }} className={cn("absolute z-10 flex size-11 sm:size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-sm font-bold shadow-[0_4px_18px_rgba(0,0,0,0.25)] transition-[background-color,box-shadow] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 focus-visible:ring-offset-2", selected ? "bg-brand text-white ring-4 ring-white/60" : "bg-white/95 text-brand hover:bg-brand hover:text-white")}>
+              <span>{index + 1}</span>
+              {selected && explored && <span className="pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 whitespace-nowrap rounded-lg bg-white px-3 py-2 text-xs font-semibold text-brand shadow-lg">{service.short}</span>}
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }
