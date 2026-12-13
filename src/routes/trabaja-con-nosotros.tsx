@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { CompanySelect } from "@/components/CompanySelect";
+import { openOasisLink } from "@/lib/oasis";
 import { CheckCircle2 } from "lucide-react";
 import { SiteNavigation } from "@/components/SiteNavigation";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -13,7 +15,6 @@ export const Route = createFileRoute("/trabaja-con-nosotros")({
   head: () => ({ meta: [{ title: "Trabaja con nosotros | Eminser" }, { name: "description", content: "Conoce los perfiles de Eminser y postula tu hoja de vida. Tu talento tiene un lugar en nuestro equipo." }] }),
 });
 
-const applicationUrl = "https://forms.gle/4aBqtUYLyJYkf4V98";
 const slides = [
   { image: cleaning, alt: "Profesional de aseo con uniforme azul en un espacio corporativo", title: "¡Haz brillar tu talento!", description: "En Eminser, lo que sabes hacer puede convertirse en una nueva oportunidad." },
   { image: team, alt: "Equipo de servicios integrales compartiendo en su lugar de trabajo", title: "Tu talento suma. Tu equipo te impulsa.", description: "Crece junto a personas que ponen dedicación y propósito en cada servicio." },
@@ -83,6 +84,12 @@ function CareersHero() {
 }
 
 function CareersPage() {
+  const [company, setCompany] = useState("");
+  const [applicationError, setApplicationError] = useState(false);
+  const apply = () => {
+    setApplicationError(false);
+    openOasisLink("erpst", company, "resource").catch(() => setApplicationError(true));
+  };
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteNavigation />
@@ -108,12 +115,14 @@ function CareersPage() {
               <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">Encuentra tu próximo paso</p>
               <h2 id="postulate-title" className="text-4xl sm:text-5xl font-bold tracking-tight">Postúlate</h2>
               <p className="mt-5 text-lg leading-relaxed text-muted-foreground">Conoce nuestros perfiles y comparte tu hoja de vida a través del formulario oficial. Si tu perfil se ajusta a una vacante, el equipo se pondrá en contacto contigo.</p>
+              <div className="mt-8 flex justify-center text-left"><CompanySelect value={company} onChange={(value) => { setCompany(value); setApplicationError(false); }} /></div>
+              {applicationError && <p role="alert" className="mt-4 text-sm font-medium text-destructive">No pudimos abrir el formulario. Permite las ventanas emergentes e inténtalo de nuevo.</p>}
               <p className="mt-4 text-sm text-muted-foreground">Los perfiles son de referencia; la disponibilidad y los requisitos se confirman durante el proceso. TSA: trabajo seguro en alturas.</p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {roles.map((role) => <article key={role.title} className="overflow-hidden rounded-2xl bg-card border border-border/60 flex flex-col">
                 <img src={role.image} alt={role.alt} width={1000} height={640} loading="lazy" className="w-full h-56 object-cover" />
-                <div className="flex flex-col items-start flex-1 p-7 sm:p-8"><h3 className="text-xl font-semibold tracking-tight">{role.title}</h3><p className="mt-4 mb-7 text-base leading-relaxed text-muted-foreground">{role.description}</p><a href={applicationUrl} target="_blank" rel="noopener noreferrer" aria-label={`Postúlate como ${role.title} en el formulario oficial (abre en otra pestaña)`} className="mt-auto rounded-xl bg-primary px-5 py-3 text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors">Postúlate acá</a></div>
+                <div className="flex flex-col items-start flex-1 p-7 sm:p-8"><h3 className="text-xl font-semibold tracking-tight">{role.title}</h3><p className="mt-4 mb-7 text-base leading-relaxed text-muted-foreground">{role.description}</p><button type="button" onClick={apply} disabled={!company} aria-label={`Postúlate como ${role.title} (abre en otra pestaña)`} className="mt-auto rounded-xl bg-primary px-5 py-3 text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors disabled:cursor-not-allowed disabled:opacity-50">Postúlate acá</button></div>
               </article>)}
             </div>
           </div>

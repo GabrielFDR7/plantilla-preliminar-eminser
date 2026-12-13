@@ -14,7 +14,7 @@ const contactSchema = z.object({
 
 // Se envía desde el servidor porque la API no responde al preflight CORS del navegador.
 export const sendContact = createServerFn({ method: "POST" })
-  .inputValidator((data: z.input<typeof contactSchema>) => contactSchema.parse(data))
+  .validator((data: z.input<typeof contactSchema>) => contactSchema.parse(data))
   .handler(async ({ data }) => {
     const response = await fetch(CONTACT_API_URL, {
       method: "POST",

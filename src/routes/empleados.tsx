@@ -3,6 +3,8 @@ import { useState } from "react";
 import { FileText, ExternalLink } from "lucide-react";
 import { SiteNavigation } from "@/components/SiteNavigation";
 import { SiteFooter } from "@/components/SiteFooter";
+import { CompanySelect } from "@/components/CompanySelect";
+import { openOasisLink } from "@/lib/oasis";
 import { EmployeeCalendar } from "@/components/EmployeeCalendar";
 import team from "@/assets/social-impact.jpg";
 
@@ -11,7 +13,7 @@ export const Route = createFileRoute("/empleados")({
   head: () => ({ meta: [{ title: "Empleados actuales | Eminser" }, { name: "description", content: "Consulta documentos, servicios electrónicos, actividades y preguntas frecuentes en el espacio de empleados de Eminser." }] }),
 });
 
-type EmployeeResource = { id: string; title: string; type: "pdf"; url: string } | { id: string; title: string; type: "certificate"; programId: string };
+type EmployeeResource = { id: string; title: string; type: "pdf"; url: string } | { id: string; title: string; type: "certificate"; programId: "errcl" | "enrco" | "enrcr" };
 const resources: EmployeeResource[] = [
   { id: "manual-usuario", title: "Manual de Usuario", type: "pdf", url: "/empleados/manual-usuario.pdf" },
   { id: "guia-trabajador", title: "Guía del trabajador", type: "pdf", url: "/empleados/guia-trabajador.pdf" },
@@ -31,35 +33,20 @@ const questions = [
   { question: "¿Puedo usar el portal desde mi celular?", answer: "Sí. El portal se adapta a pantallas pequeñas. Para leer un documento con mayor comodidad, utiliza Abrir PDF y amplíalo en el visor de tu dispositivo." },
 ];
 
-async function openCertificate(programId: string) {
-  // La pestaña se abre antes de la consulta para que el navegador no la bloquee.
-  const tab = window.open("", "_blank");
-  if (!tab) throw new Error("Ventana emergente bloqueada");
-  tab.opener = null;
-  try {
-    const params = new URLSearchParams({ context: "OasisCom2", programId, apiCompanyId: "900", retrive: "true", apiShowNavbar: "true" });
-    const response = await fetch(`https://app.oasiscom.com/ExternalViewer/GenerateEncryptedUrl?${params}`);
-    const url = (await response.text()).trim();
-    if (!response.ok || !url.startsWith("https://app.oasiscom.com/")) throw new Error("Enlace no válido");
-    tab.location.replace(url);
-  } catch (error) {
-    tab.close();
-    throw error;
-  }
-}
-
 function ElectronicServices() {
   const [active, setActive] = useState(resources.find((resource) => resource.type === "pdf")!);
+  const [company, setCompany] = useState("");
   const [certificateError, setCertificateError] = useState(false);
-  const handleCertificate = (programId: string) => {
+  const handleCertificate = (programId: "errcl" | "enrco" | "enrcr") => {
     setCertificateError(false);
-    openCertificate(programId).catch(() => setCertificateError(true));
+    openOasisLink(programId, company, "login").catch(() => setCertificateError(true));
   };
   return (
     <section id="servicios-electronicos" aria-labelledby="electronic-title" className="py-16 sm:py-20">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
-        <div className="max-w-3xl mb-10"><p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">Tu información, a la mano</p><h2 id="electronic-title" className="text-3xl sm:text-4xl font-bold tracking-tight">Servicios Electrónicos</h2><p className="mt-4 text-lg text-muted-foreground">Selecciona un documento para visualizarlo o genera tus certificados.</p></div>
-        <div className="grid lg:grid-cols-[300px_minmax(0,1fr)] gap-6 sm:gap-8 items-start">
+        <div className="max-w-3xl mb-10"><p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">Tu información, a la mano</p><h2 id="electronic-title" className="text-3xl sm:text-4xl font-bold tracking-tight">Servicios Electrónicos</h2><p className="mt-4 text-lg text-muted-foreground">Elige tu empresa para ver tus documentos y generar tus certificados.</p></div>
+        <div className="mb-10"><CompanySelect value={company} onChange={(value) => { setCompany(value); setCertificateError(false); }} /></div>
+        {company && <div className="grid lg:grid-cols-[300px_minmax(0,1fr)] gap-6 sm:gap-8 items-start">
           <div className="space-y-3" role="group" aria-label="Documentos y certificados para empleados">
             {resources.map((resource) => {
               const content = <><span className="flex items-center gap-3"><FileText aria-hidden="true" className="size-5 shrink-0" /><span>{resource.title}<span className={`block mt-1 text-xs font-normal ${resource.type === "pdf" && active.id === resource.id ? "text-white/75" : "text-muted-foreground"}`}>{resource.type === "pdf" ? "Documento PDF · Ejemplo" : "Certificado · Nueva pestaña"}</span></span></span>{resource.type === "certificate" && <ExternalLink aria-hidden="true" className="size-4 shrink-0" />}</>;
@@ -74,7 +61,7 @@ function ElectronicServices() {
             <iframe key={active.id} src={active.url} title={`Visor de PDF: ${active.title}`} className="w-full h-[560px] sm:h-[720px] bg-muted" />
             <p className="p-4 text-sm text-muted-foreground">Si tu dispositivo no muestra el documento, utiliza <a href={active.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-4">Abrir PDF en otra pestaña</a>.</p>
           </div>
-        </div>
+        </div>}
       </div>
     </section>
   );
