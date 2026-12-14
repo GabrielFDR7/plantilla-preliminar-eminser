@@ -11,7 +11,7 @@ import team from "@/assets/social-impact.jpg";
 
 export const Route = createFileRoute("/empleados")({
   component: EmployeesPage,
-  head: () => ({ meta: [{ title: "Empleados actuales | Eminser" }, { name: "description", content: "Consulta documentos, servicios electrónicos, actividades y preguntas frecuentes en el espacio de empleados de Eminser." }] }),
+  head: () => ({ meta: [{ title: "Eminser | Empleados actuales" }, { name: "description", content: "Consulta documentos, servicios electrónicos, actividades y preguntas frecuentes en el espacio de empleados de Eminser." }] }),
 });
 
 type EmployeeResource = { id: string; title: string; type: "pdf"; url: string } | { id: string; title: string; type: "certificate"; programId: "errcl" | "enrco" | "enrcr" };

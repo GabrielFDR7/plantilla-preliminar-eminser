@@ -9,7 +9,7 @@ import hero from "@/assets/hero-cleaning-navy.png";
 
 export const Route = createFileRoute("/blog")({
   component: BlogPage,
-  head: () => ({ meta: [{ title: "Blog y noticias | Eminser" }] }),
+  head: () => ({ meta: [{ title: "Eminser | Blog y noticias" }] }),
 });
 
 function BlogPage() {

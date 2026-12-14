@@ -19,7 +19,7 @@ export const Route = createFileRoute("/settings")({
   component: SettingsPage,
   head: () => ({
     meta: [
-      { title: "Continuum — Settings" },
+      { title: "Eminser | Configuración" },
       { name: "description", content: "Customize your Continuum experience." },
     ],
   }),

@@ -12,7 +12,7 @@ export const Route = createFileRoute("/contacto")({
   component: ContactPage,
   head: () => ({
     meta: [
-      { title: "Solicita una cotización | Eminser" },
+      { title: "Eminser | Solicita una cotización" },
       { name: "description", content: "Cuéntanos qué necesita tu organización y solicita una cotización de los servicios de Eminser." },
     ],
   }),

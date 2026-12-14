@@ -9,7 +9,7 @@ import teamImage from "@/assets/social-impact.jpg";
 
 export const Route = createFileRoute("/quienes-somos")({
   component: AboutPage,
-  head: () => ({ meta: [{ title: "Quiénes somos | Eminser" }] }),
+  head: () => ({ meta: [{ title: "Eminser | Quiénes somos" }] }),
 });
 
 const purpose = [

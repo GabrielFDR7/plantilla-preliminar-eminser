@@ -16,9 +16,9 @@ export const Route = createFileRoute("/")({
   component: LandingPage,
   head: () => ({
     meta: [
-      { title: "Servicios integrales de aseo — Espacios que inspiran" },
+      { title: "Eminser" },
       { name: "description", content: "Redefinimos la experiencia de uso de espacios físicos con servicios integrales de aseo que inspiran productividad, bienestar y compromiso social." },
-      { property: "og:title", content: "Servicios integrales de aseo — Espacios que inspiran" },
+      { property: "og:title", content: "Eminser" },
       { property: "og:description", content: "Redefinimos la experiencia de uso de espacios físicos con servicios integrales de aseo que inspiran productividad, bienestar y compromiso social." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -6,7 +6,7 @@ import { serviceCategories } from "@/data/services";
 
 export const Route = createFileRoute("/servicios")({
   component: ServicesPage,
-  head: () => ({ meta: [{ title: "Servicios | Eminser" }, { name: "description", content: "Explora los servicios de Eminser: Facility Services, Hard Services, Proyectos Personalizados y Experiencia 360°. Encuentra una solución para tu organización." }] }),
+  head: () => ({ meta: [{ title: "Eminser | Servicios" }, { name: "description", content: "Explora los servicios de Eminser: Facility Services, Hard Services, Proyectos Personalizados y Experiencia 360°. Encuentra una solución para tu organización." }] }),
 });
 
 function ServicesPage() {

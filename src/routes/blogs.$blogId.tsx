@@ -10,7 +10,7 @@ export const Route = createFileRoute("/blogs/$blogId")({
     return post;
   },
   component: BlogArticlePage,
-  head: ({ loaderData }) => ({ meta: [{ title: loaderData ? `${loaderData.title} | Eminser` : "Publicación no encontrada | Eminser" }, ...(loaderData ? [{ name: "description", content: loaderData.excerpt }] : [])] }),
+  head: ({ loaderData }) => ({ meta: [{ title: loaderData ? `Eminser | ${loaderData.title}` : "Eminser | Publicación no encontrada" }, ...(loaderData ? [{ name: "description", content: loaderData.excerpt }] : [])] }),
   notFoundComponent: () => <div className="min-h-screen bg-background text-foreground"><SiteNavigation /><main className="max-w-3xl mx-auto px-5 py-24 text-center"><h1 className="text-3xl font-bold">Publicación no encontrada</h1><p className="mt-4 text-muted-foreground">El artículo no existe o ya no está disponible.</p><Link to="/blog" className="block w-fit mx-auto mt-8 rounded-xl bg-primary px-6 py-3 text-primary-foreground font-semibold">Volver al blog</Link></main><SiteFooter /></div>,
 });
 

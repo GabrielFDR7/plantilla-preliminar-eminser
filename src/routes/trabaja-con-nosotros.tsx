@@ -14,7 +14,7 @@ import worker from "@/assets/careers-worker-navy.png";
 
 export const Route = createFileRoute("/trabaja-con-nosotros")({
   component: CareersPage,
-  head: () => ({ meta: [{ title: "Trabaja con nosotros | Eminser" }, { name: "description", content: "Conoce los perfiles de Eminser y postula tu hoja de vida. Tu talento tiene un lugar en nuestro equipo." }] }),
+  head: () => ({ meta: [{ title: "Eminser | Trabaja con nosotros" }, { name: "description", content: "Conoce los perfiles de Eminser y postula tu hoja de vida. Tu talento tiene un lugar en nuestro equipo." }] }),
 });
 
 const slides = [

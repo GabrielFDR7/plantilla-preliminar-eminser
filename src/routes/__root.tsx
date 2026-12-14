@@ -8,14 +8,16 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "Servicios integrales de aseo — Espacios que inspiran" },
+      { title: "Eminser" },
       { name: "description", content: "Redefinimos la experiencia de uso de espacios físicos con servicios integrales de aseo que inspiran productividad, bienestar y compromiso social." },
-      { property: "og:title", content: "Servicios integrales de aseo — Espacios que inspiran" },
+      { property: "og:title", content: "Eminser" },
       { property: "og:description", content: "Redefinimos la experiencia de uso de espacios físicos con servicios integrales de aseo que inspiran productividad, bienestar y compromiso social." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "icon", type: "image/png", href: "/logo-eminser-transparent.png" },
+      { rel: "apple-touch-icon", href: "/logo-eminser-transparent.png" },
       {
         rel: "preconnect",
         href: "https://fonts.googleapis.com",
