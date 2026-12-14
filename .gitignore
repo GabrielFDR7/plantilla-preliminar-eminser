@@ -20,6 +20,10 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Generated Netlify build and local cache
+.netlify/
+.vite/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

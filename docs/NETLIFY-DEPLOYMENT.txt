@@ -1,0 +1,187 @@
+EMINSER — Despliegue SSR de TanStack Start en Netlify
+Revisión: 14 de diciembre de 2026
+
+1. CAUSA IDENTIFICADA
+
+vite.config.ts activaba @cloudflare/vite-plugin para cualquier build.
+El build anterior terminó con código 0, generó dist/client (recursos) y
+un Worker en dist/server/index.js con dist/server/wrangler.json.
+No generó dist/client/index.html ni una función de Netlify.
+
+Publicar únicamente dist/client deja al hosting sin un documento inicial
+estático y sin un servidor compatible que resuelva / y las rutas SSR.
+Esto explica el 404 descrito en Netlify. «0 new files» no demuestra por sí
+solo una carpeta vacía: también puede indicar archivos ya presentes.
+No se inspeccionó el historial privado de despliegues de Netlify.
+
+La aplicación necesita SSR y server functions: el formulario de contacto
+usa createServerFn y los artículos tienen un loader. Una redirección SPA
+a /index.html no sustituye ese servidor.
+
+2. CAMBIOS
+
+- vite.config.ts: Netlify como destino predeterminado de producción;
+  Cloudflare solo con DEPLOY_TARGET=cloudflare. Rechaza destinos inválidos.
+  Los adaptadores son mutuamente excluyentes. En desarrollo no se activa
+  ninguno; se conservan los plugins y el servidor local existentes.
+- package.json: nueva devDependency exacta
+  @netlify/vite-plugin-tanstack-start 1.4.0.
+- package-lock.json y bun.lockb: locks sincronizados. Se conservan las
+  versiones de todas las dependencias previamente existentes en el lock
+  de npm; se agregan el adaptador y sus dependencias transitivas.
+  El lock binario de Bun se regeneró desde el lock de npm para evitar
+  resolver versiones nuevas a partir del lock antiguo.
+- netlify.toml: comando, directorio de publicación y versiones de entorno.
+- .gitignore: ignora .netlify/ y .vite/ generados localmente.
+- Este documento: configuración, pruebas y pasos manuales.
+
+No se modificaron componentes, textos, imágenes, estilos, rutas,
+formularios, integración Oasis, lógica de Supabase, wrangler.jsonc ni .env.
+No se ejecutaron commit, push ni despliegue.
+
+3. COMPATIBILIDAD
+
+Adaptador instalado: @netlify/vite-plugin-tanstack-start 1.4.0.
+Dependencia del adaptador: @netlify/vite-plugin 3.2.0.
+Peer dependencies: Vite >=7.0.0 y TanStack Start >=1.132.0.
+Node requerido por el adaptador: ^22.12.0 o >=24.0.0.
+
+Versiones del proyecto verificadas:
+- @tanstack/react-start: 1.168.60
+- @tanstack/react-router: 1.170.41
+- Vite: 7.3.1
+- Node usado: 22.15.0
+- Bun usado: 1.4.5
+
+Guía oficial:
+https://docs.netlify.com/build/frameworks/framework-setup-guides/tanstack-start/
+
+4. CONFIGURACIÓN FINAL EN NETLIFY
+
+Repositorio: ORUS-Agriculture/landing-eminser
+Rama de producción: main (conservar la conexión y los deploys automáticos).
+Directorio base: raíz del repositorio.
+Build command: bun run build
+Publish directory: dist/client
+Node: 22.15.0
+Bun: 1.4.5
+DEPLOY_TARGET: netlify
+
+netlify.toml deja estos valores versionados. Revisar que no existan
+ajustes anteriores incompatibles en el panel o en otros contextos.
+La rama de producción se configura en Netlify; no se cambia con este fix.
+
+No configurar manualmente un directorio de functions ni agregar un
+_redirects o fallback SPA. El adaptador genera:
+
+.netlify/v1/functions/netlify-vite-plugin.mjs
+
+Ese archivo importa dist/server/server.js y exporta la función SSR.
+Su configuración usa path "/*", preferStatic true y excluye /.netlify/*.
+Así, los archivos estáticos se sirven directamente y el resto se envía
+al servidor, incluidas las rutas de server functions /_serverFn/.
+Netlify debe ejecutar el build completo desde Git; subir únicamente
+la carpeta dist/client de forma manual omitiría la función SSR.
+
+Variables de aplicación: conservar la configuración existente.
+VITE_SUPABASE_URL y VITE_SUPABASE_PUBLISHABLE_KEY son públicas y se usan
+durante el build si corresponden a este entorno. Las variables privadas
+SUPABASE_SERVICE_ROLE_KEY o LOVABLE_CRON_SECRET, si alguna funcionalidad
+las necesita, deben permanecer exclusivamente en el entorno del servidor.
+Nunca poner secretos en variables VITE_. No se añadieron ni cambiaron
+valores de secretos en este trabajo.
+
+5. COMANDOS LOCALES
+
+Con Node 22.15.0 y Bun 1.4.5 disponibles:
+
+bun install --frozen-lockfile
+bun run build
+
+Desarrollo existente:
+
+bun run dev
+
+Build opcional para Cloudflare, conservado:
+
+DEPLOY_TARGET=cloudflare bun run build
+
+El último comando solo compila; no despliega. Al cambiar de proveedor,
+volver a ejecutar bun run build para regenerar la salida de Netlify.
+No reutilizar artefactos del otro proveedor.
+
+6. VALIDACIONES REALIZADAS
+
+- Build anterior: exitoso; salida Cloudflare y ausencia de función Netlify.
+- bun install: exitoso tras regenerar el lock desde package-lock.json.
+- bun install --frozen-lockfile: exitoso, sin cambios adicionales.
+- bun run build: exitoso, cliente + servidor + función de Netlify.
+- tsc --noEmit: exitoso.
+- DEPLOY_TARGET=cloudflare bun run build: exitoso; Worker y wrangler.json
+  generados correctamente. Se ejecutó después otro build Netlify para
+  dejar la salida final con el destino predeterminado.
+- Desarrollo local: servidor Vite temporal; GET / y /servicios devolvieron
+  HTTP 200 con su contenido SSR. Servidor cerrado al finalizar.
+
+La función generada por el adaptador se invocó localmente con Requests
+estándar, verificando HTTP 200, text/html y contenido propio de la ruta:
+
+/
+/quienes-somos
+/servicios
+/trabaja-con-nosotros
+/blog
+/empleados
+/contacto
+/blogs/6f2e89a1-4c73-4d95-8b26-000000000001
+
+Un ID de artículo inexistente devolvió HTTP 404.
+La server function sendContact aparece en el manifiesto del servidor y
+su referencia RPC en el cliente. Una solicitud GET de mismo origen a su
+URL devolvió 405 con Allow: POST, comprobando el enrutamiento sin enviar
+un formulario ni crear un registro en Oasis. La implementación de la API
+SendMailContactApi no aparece en el bundle cliente.
+
+Se comprobó la existencia de los 15 recursos /assets/ referenciados en
+el inicio y de ejemplos de imagen, logo y PDF dentro de dist/client.
+La configuración generada preferStatic=true permite servirlos como
+archivos antes de recurrir a SSR. Esto no sustituye una prueba HTTP en
+el CDN de Netlify después del despliegue.
+
+El análisis del cliente no encontró valores de variables privadas del
+entorno local ni JWT de Supabase con rol service_role. Es una comprobación
+acotada a esos valores y patrones, no una auditoría completa de seguridad.
+Durante las pruebas directas de SSR se bloquearon llamadas fetch externas;
+no se enviaron datos a Oasis ni se modificaron servicios remotos.
+
+7. PENDIENTE EN PRODUCCIÓN
+
+No se ejecutó Netlify CLI ni un despliegue. La prueba local utilizó la
+función real generada por el adaptador, pero no emuló el empaquetado ni
+el CDN completos de Netlify. Tampoco se probaron envíos reales de
+formularios, autenticación o generación de certificados Oasis.
+
+Después del push manual y del despliegue automático:
+- Confirmar en los logs la generación y subida de la función SSR.
+- Abrir /, /servicios y /quienes-somos directamente y recargar.
+- Abrir un artículo directamente y un artículo inexistente.
+- Verificar imágenes, CSS, JavaScript y PDFs por HTTP.
+- Comprobar hidratación y navegación en un navegador.
+- Revisar el entorno y probar integraciones con datos de prueba
+  autorizados; evitar registros reales involuntarios.
+
+No declarar resuelto el incidente en producción hasta completar estas
+comprobaciones. Un build exitoso por sí solo no garantiza el despliegue.
+
+8. COMMIT Y PUSH MANUALES
+
+Ejecutar en la raíz del repositorio, actualmente en main:
+
+git diff --check
+git add .gitignore package.json package-lock.json bun.lockb vite.config.ts netlify.toml docs/NETLIFY-DEPLOYMENT.txt
+git commit -m "fix: configure TanStack Start SSR for Netlify"
+git push origin main
+
+El push a main iniciará el despliegue automático configurado en Netlify.
+Los comandos anteriores se entregan para ejecución manual y no se han
+ejecutado como parte de este trabajo.

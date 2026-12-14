@@ -1,0 +1,11 @@
+[build]
+  command = "bun run build"
+  publish = "dist/client"
+
+[build.environment]
+  NODE_VERSION = "22.15.0"
+  BUN_VERSION = "1.4.5"
+  DEPLOY_TARGET = "netlify"
+
+# The TanStack Start Vite adapter generates the SSR function and routing.
+# Do not add an SPA fallback to /index.html: this app uses server functions.

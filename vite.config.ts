@@ -2,6 +2,7 @@ import path from "path";
 import { defineConfig, loadEnv } from "vite";
 import tsConfigPaths from "vite-tsconfig-paths";
 import { cloudflare } from "@cloudflare/vite-plugin";
+import netlify from "@netlify/vite-plugin-tanstack-start";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -161,7 +162,12 @@ function devServerFnErrorLogger() {
 }
 
 export default defineConfig(({ command, mode }) => {
-  const useCloudflare = command === "build";
+  // Netlify is the default production target; keep Cloudflare opt-in.
+  const deployTarget = process.env.DEPLOY_TARGET ?? "netlify";
+  if (command === "build" && !["netlify", "cloudflare"].includes(deployTarget)) {
+    throw new Error(`Unsupported DEPLOY_TARGET: ${deployTarget}`);
+  }
+  const useCloudflare = command === "build" && deployTarget === "cloudflare";
 
   // Load VITE_ env vars and define them for SSR
   const env = loadEnv(mode, process.cwd(), "VITE_");
@@ -191,6 +197,7 @@ export default defineConfig(({ command, mode }) => {
       devServerFnErrorLogger(),
       ...(useCloudflare ? [cloudflare({ viteEnvironment: { name: "ssr" } })] : []),
       tanstackStart(),
+      ...(command === "build" && !useCloudflare ? [netlify()] : []),
       viteReact(),
       mode === "development" && componentTagger(),
     ].filter(Boolean),
