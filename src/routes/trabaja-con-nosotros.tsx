@@ -102,7 +102,7 @@ function StoryVideoButton({ title, light = false }: { title: string; light?: boo
 }
 
 function CareersPage() {
-  const [company, setCompany] = useState("");
+  const [company, setCompany] = useState("900");
   const [applicationError, setApplicationError] = useState(false);
   const apply = () => {
     setApplicationError(false);

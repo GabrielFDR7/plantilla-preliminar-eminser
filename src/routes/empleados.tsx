@@ -36,7 +36,7 @@ const questions = [
 
 function ElectronicServices() {
   const [active, setActive] = useState(resources.find((resource) => resource.type === "pdf")!);
-  const [company, setCompany] = useState("");
+  const [company, setCompany] = useState("900");
   const [certificateError, setCertificateError] = useState(false);
   const handleCertificate = (programId: "errcl" | "enrco" | "enrcr") => {
     setCertificateError(false);
